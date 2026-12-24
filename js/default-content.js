@@ -160,8 +160,8 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       duration: "50 min",
       level: "Doux / Seniors",
       color: "#8f6da8",
-      image: "assets/images/course-posture-seniors.jpg",
-      imageAlt: "Séance de Posture douce et seniors pour la mobilité et l'équilibre",
+      image: "assets/images/course-seniors-real.jpg",
+      imageAlt: "Véritable cours de Posture seniors et douce au Studio PEPS à Pau",
       summary: "Un travail corporel aménagé pour retrouver autonomie, mobilité, équilibre et bien-être.",
       details: [
         "Un travail corporel aménagé pour retrouver de l’autonomie, de la mobilité, de l’équilibre et du bien-être, toujours basé sur la méthode De Gasquet.",
