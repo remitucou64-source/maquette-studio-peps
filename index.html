@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio PEPS — Un studio dédié au bien-être à Pau</title>
+  <meta name="description" content="Studio PEPS à Pau (34, rue Carnot) : cours en petits groupes de 3 à 10 personnes. Méthodes De Gasquet et Pilates, Fitball, Stretch Yoga, Yoga pré et postnatal.">
+  <meta name="theme-color" content="#4e3563">
+  <link rel="icon" type="image/png" href="assets/images/logo-studiopeps-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Bandeau supérieur utilitaire -->
+  <div class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-contacts" id="topbar-contacts"></div>
+      <div class="topbar-right">
+        <a id="topbar-fb" class="topbar-social" href="https://www.facebook.com/studiopeps.fr/" target="_blank" rel="noopener" aria-label="Facebook Studio PEPS">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>
+        </a>
+        <a id="topbar-mail" class="topbar-social" href="mailto:studiopeps64@gmail.com" aria-label="Envoyer un e-mail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation principale -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#accueil" class="brand" aria-label="Studio PEPS Accueil">
+        <img id="nav-logo" class="brand-logo" src="assets/images/logo-studiopeps-transparent.png" alt="Logo Studio PEPS">
+        <span class="brand-text">
+          <span class="brand-name" id="nav-site-name">Studio PEPS</span>
+          <span class="brand-tagline" id="nav-tagline">Un studio dédié au bien-être</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="#studio">Le Studio</a>
+        <a class="nav-link" href="#cours">Les Cours</a>
+        <a class="nav-link" href="#coach">La Coach</a>
+        <a class="nav-link" href="#planning">Planning</a>
+        <a class="nav-link" href="#tarifs">Tarifs</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="nav-cta" class="btn btn-primary btn-sm" href="https://www.supersaas.fr/schedule/StudioPEPS/Cours" target="_blank" rel="noopener">
+          Réserver
+        </a>
+        <button type="button" class="admin-trigger" id="nav-admin-btn" title="Espace administrateur" aria-label="Ouvrir l'espace administrateur">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </button>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Ouvrir le menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tiroir navigation mobile -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span class="brand-name">Studio PEPS</span>
+        <button type="button" class="burger-btn" style="display:inline-flex" id="mobile-close-btn" aria-label="Fermer le menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#studio">Le Studio & le Concept</a>
+        <a href="#cours">Les Cours</a>
+        <a href="#coach">La Coach</a>
+        <a href="#planning">Planning</a>
+        <a href="#tarifs">Tarifs & Réservations</a>
+        <a href="#avis">Avis clients</a>
+        <a href="#contact">Contact & accès</a>
+      </div>
+      <a id="mobile-cta" class="btn btn-primary" href="https://www.supersaas.fr/schedule/StudioPEPS/Cours" target="_blank" rel="noopener">Réserver un cours</a>
+      <button type="button" class="btn btn-outline btn-sm" id="mobile-admin-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Espace administrateur
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO (photo d'intérieur du studio en fond) -->
+    <section class="hero" id="accueil">
+      <div class="hero-media">
+        <img id="hero-bg-img" src="assets/images/hero-studio.jpg" alt="Intérieur lumineux du Studio PEPS à Pau">
+      </div>
+      <div class="hero-overlay" id="hero-overlay"></div>
+      <div class="hero-arc" aria-hidden="true"></div>
+
+      <button type="button" class="hero-edit-photo-btn" id="hero-quick-photo-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        Changer la photo d'intérieur
+      </button>
+      <input type="file" id="hero-quick-photo-input" accept="image/*" hidden>
+
+      <div class="container hero-content">
+        <div class="hero-grid">
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            <span id="hero-eyebrow" data-edit-path="hero.eyebrow"></span>
+          </div>
+          <h1 class="hero-title" id="hero-title" data-edit-path="hero.title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle" data-edit-path="hero.subtitle"></p>
+          <div class="hero-actions">
+            <a id="hero-primary-cta" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+              <span id="hero-primary-cta-label">Réserver un cours</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a id="hero-secondary-cta" class="btn btn-glass" href="#studio">
+              <span id="hero-secondary-cta-label">Découvrir le studio</span>
+            </a>
+          </div>
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BIENVENUE & MÉTHODE DE GASQUET / PILATES -->
+    <section class="section section-white" id="methode">
+      <div class="container">
+        <div class="welcome-grid reveal">
+          <div>
+            <span class="eyebrow" id="welcome-eyebrow" data-edit-path="welcome.eyebrow"></span>
+            <h2 class="section-title" id="welcome-title" data-edit-path="welcome.title"></h2>
+            <p class="welcome-lead" id="welcome-lead" data-edit-path="welcome.lead"></p>
+            <blockquote class="welcome-quote" id="welcome-quote" data-edit-path="welcome.quote"></blockquote>
+          </div>
+          <div class="logo-showcase">
+            <img id="welcome-logo" src="assets/images/logo-studiopeps-transparent.png" alt="Emblème Studio PEPS">
+            <span class="logo-showcase-caption" id="welcome-logo-caption">Méthode De Gasquet & Pilates · Pau</span>
+          </div>
+        </div>
+        <div class="pillars-grid reveal" id="pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. LE STUDIO & LE CONCEPT -->
+    <section class="section section-lavender" id="studio">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" id="studio-eyebrow" data-edit-path="studio.eyebrow"></span>
+          <h2 class="section-title" id="studio-title" data-edit-path="studio.title"></h2>
+        </div>
+        <div class="studio-layout reveal">
+          <div class="studio-gallery">
+            <div class="studio-photo-main">
+              <img id="studio-interior-img" src="assets/images/studio-interior.jpg" alt="Intérieur du Studio PEPS">
+            </div>
+            <div class="studio-photo-sub">
+              <img id="studio-courtyard-img" src="assets/images/studio-courtyard.jpg" alt="Cour d'accès du Studio PEPS avec vélos">
+            </div>
+          </div>
+          <div class="studio-text-block">
+            <div class="studio-copy">
+              <h3 class="studio-subhead" id="studio-heading" data-edit-path="studio.studioHeading"></h3>
+              <div id="studio-paragraphs"></div>
+            </div>
+            <div class="studio-copy">
+              <h3 class="studio-subhead" id="concept-heading" data-edit-path="studio.conceptHeading"></h3>
+              <div id="concept-paragraphs"></div>
+            </div>
+            <div class="perks-grid" id="perks-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LES COURS -->
+    <section class="section section-white" id="cours">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow" id="courses-eyebrow" data-edit-path="coursesSection.eyebrow"></span>
+          <h2 class="section-title" id="courses-title" data-edit-path="coursesSection.title"></h2>
+          <p class="section-lead" id="courses-intro" data-edit-path="coursesSection.intro"></p>
+        </div>
+        <div class="courses-grid reveal" id="courses-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. LA COACH (SANDRA TUCOU-BLANQUET) -->
+    <section class="section section-rose" id="coach">
+      <div class="container">
+        <div class="coach-layout reveal">
+          <div class="coach-visual">
+            <div class="coach-photo-frame">
+              <img id="coach-img" src="assets/images/sandra-coach.jpg" alt="Sandra Tucou-Blanquet au Studio PEPS">
+            </div>
+            <div class="coach-floating-badge">
+              <div class="coach-badge-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+              </div>
+              <div>
+                <div class="coach-badge-title">Institut De Gasquet</div>
+                <div class="coach-badge-sub">Certifiée à Paris · Pilates</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="eyebrow" id="coach-eyebrow" data-edit-path="coach.eyebrow"></span>
+            <h2 class="section-title" id="coach-title" data-edit-path="coach.title"></h2>
+            <div class="coach-role" id="coach-role" data-edit-path="coach.role"></div>
+            <div class="coach-story" id="coach-paragraphs"></div>
+            <blockquote class="coach-signature" id="coach-signature" data-edit-path="coach.signature"></blockquote>
+            <div class="credentials-grid" id="credentials-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PLANNING INTERACTIF -->
+    <section class="section section-white" id="planning">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow" id="planning-eyebrow" data-edit-path="planningSection.eyebrow"></span>
+          <h2 class="section-title" id="planning-title" data-edit-path="planningSection.title"></h2>
+          <p class="section-lead" id="planning-intro" data-edit-path="planningSection.intro"></p>
+        </div>
+
+        <div class="planning-toolbar reveal">
+          <div class="filter-pills" id="planning-filters"></div>
+          <div class="planning-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="print-planning-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+              Imprimer
+            </button>
+            <a id="planning-book-btn" class="btn btn-primary btn-sm" href="https://www.supersaas.fr/schedule/StudioPEPS/Cours" target="_blank" rel="noopener">
+              Réserver en ligne
+            </a>
+          </div>
+        </div>
+
+        <div class="mobile-day-tabs" id="mobile-day-tabs"></div>
+        <div class="planning-board reveal" id="planning-board"></div>
+
+        <div class="planning-note">
+          <div class="planning-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--peps-plum)"></span>Posture / Seniors / Douce</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--peps-mauve)"></span>Fitball</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--peps-lilac)"></span>Stretch Yoga</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--peps-rose)"></span>Pré & Postnatal</span>
+          </div>
+          <span id="planning-note-text" data-edit-path="planningSection.note"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TARIFS & RÉSERVATIONS -->
+    <section class="section section-lavender" id="tarifs">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow" id="pricing-eyebrow" data-edit-path="pricingSection.eyebrow"></span>
+          <h2 class="section-title" id="pricing-title" data-edit-path="pricingSection.title"></h2>
+          <p class="section-lead" id="pricing-intro" data-edit-path="pricingSection.intro"></p>
+        </div>
+
+        <div class="pricing-grid reveal" id="pricing-grid"></div>
+        <div class="conditions-grid reveal" id="conditions-grid"></div>
+
+        <div class="booking-band reveal" id="reservations">
+          <div class="booking-copy">
+            <h3 id="booking-title" data-edit-path="booking.title"></h3>
+            <p id="booking-text" data-edit-path="booking.text"></p>
+            <p id="booking-trial" data-edit-path="booking.trialText"></p>
+          </div>
+          <div class="booking-actions">
+            <a id="booking-cta" class="btn btn-primary" href="https://www.supersaas.fr/schedule/StudioPEPS/Cours" target="_blank" rel="noopener">
+              <span id="booking-cta-label">Réserver sur SuperSaaS</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-glass">Demander un cours d'essai</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AVIS CLIENTS -->
+    <section class="section section-white" id="avis">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow" id="testimonials-eyebrow" data-edit-path="testimonialsSection.eyebrow"></span>
+          <h2 class="section-title" id="testimonials-title" data-edit-path="testimonialsSection.title"></h2>
+        </div>
+        <div class="testimonials-grid reveal" id="testimonials-grid"></div>
+        <div class="reviews-cta-wrap">
+          <a id="google-reviews-btn" class="btn btn-outline" href="https://g.page/r/CSX-GmzBfB6DEB0/review" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+            <span id="google-reviews-label">Lire ou laisser un avis Google</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT & ACCÈS -->
+    <section class="section section-lavender" id="contact">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow" id="contact-eyebrow" data-edit-path="contact.eyebrow"></span>
+          <h2 class="section-title" id="contact-title" data-edit-path="contact.title"></h2>
+          <p class="section-lead" id="contact-intro" data-edit-path="contact.intro"></p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info-card">
+            <div class="contact-list" id="contact-list"></div>
+            <div class="map-frame">
+              <iframe id="contact-map" title="Plan d'accès Studio PEPS Pau" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+            </div>
+            <a id="contact-map-link" class="map-open-link" href="https://www.google.com/maps/search/?api=1&query=34+rue+Carnot+64000+Pau" target="_blank" rel="noopener">
+              Ouvrir dans Google Maps →
+            </a>
+          </div>
+
+          <div class="contact-form-card">
+            <h3 class="form-title">Écrire à Sandra</h3>
+            <p class="form-subtitle">Renseignements, horaires ou demande de cours d’essai — réponse rapide garantie.</p>
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cf-name">Nom & prénom *</label>
+                  <input id="cf-name" name="name" type="text" required placeholder="Ex. Claire Martin">
+                </div>
+                <div class="field">
+                  <label for="cf-phone">Téléphone</label>
+                  <input id="cf-phone" name="phone" type="tel" placeholder="06 00 00 00 00">
+                </div>
+                <div class="field">
+                  <label for="cf-email">E-mail *</label>
+                  <input id="cf-email" name="email" type="email" required placeholder="claire@exemple.fr">
+                </div>
+                <div class="field">
+                  <label for="cf-course">Cours souhaité</label>
+                  <select id="cf-course" name="course"></select>
+                </div>
+                <div class="field field--full">
+                  <label for="cf-message">Votre message *</label>
+                  <textarea id="cf-message" name="message" required placeholder="Précisez vos disponibilités ou vos questions (cours d'essai, grossesse, reprise après accouchement, mal de dos…)"></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Envoyer le message
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+                <span class="form-note">Enregistré aussi dans l'espace admin.</span>
+              </div>
+              <div class="form-status" id="contact-form-status" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="footer-logo-badge">
+              <img id="footer-logo" src="assets/images/logo-studiopeps-transparent.png" alt="Logo Studio PEPS">
+            </div>
+            <div>
+              <div class="footer-brand-title" id="footer-site-name">Studio PEPS</div>
+              <div class="footer-brand-sub" id="footer-tagline">Un studio dédié au bien-être</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Cours en petits groupes à Pau (Méthodes De Gasquet & Pilates). Un espace bienveillant entre les Halles et le Foirail pour renforcer son dos, respirer et se sentir bien.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#studio">Le Studio & le Concept</a></li>
+            <li><a href="#cours">Les Cours</a></li>
+            <li><a href="#coach">La Coach</a></li>
+            <li><a href="#planning">Planning</a></li>
+            <li><a href="#tarifs">Tarifs & Réservations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Coordonnées</div>
+          <ul class="footer-links" id="footer-contacts"></ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">En ligne</div>
+          <ul class="footer-links">
+            <li><a id="footer-book-link" href="https://www.supersaas.fr/schedule/StudioPEPS/Cours" target="_blank" rel="noopener">Réserver sur SuperSaaS</a></li>
+            <li><a id="footer-fb-link" href="https://www.facebook.com/studiopeps.fr/" target="_blank" rel="noopener">Page Facebook</a></li>
+            <li><a id="footer-reviews-link" href="https://g.page/r/CSX-GmzBfB6DEB0/review" target="_blank" rel="noopener">Avis Google</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footer-copy">© 2026 Studio PEPS — 34, rue Carnot, 64000 Pau</span>
+        <div class="footer-bottom-links">
+          <button type="button" id="open-legal-btn">Mentions légales</button>
+          <button type="button" id="open-privacy-btn">Confidentialité</button>
+          <button type="button" class="footer-admin-link" id="footer-admin-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Espace administrateur
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale Détail d'un cours -->
+  <div class="modal" id="course-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      <img id="course-modal-img" class="modal-hero-img" src="" alt="">
+      <div class="modal-body">
+        <span class="eyebrow" id="course-modal-tag"></span>
+        <h3 id="course-modal-title"></h3>
+        <div id="course-modal-text"></div>
+        <div class="modal-slots-list" id="course-modal-slots"></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:26px;">
+          <a id="course-modal-book" class="btn btn-primary" href="#" target="_blank" rel="noopener">Réserver ce cours</a>
+          <button type="button" class="btn btn-outline" id="course-modal-trial">Demander un cours d'essai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Réservation d'un créneau -->
+  <div class="modal" id="slot-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-dialog--narrow" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      <div class="modal-body">
+        <span class="eyebrow" id="slot-modal-day"></span>
+        <h3 id="slot-modal-title"></h3>
+        <p id="slot-modal-time" style="font-weight:700; color:var(--peps-navy); margin-bottom:10px;"></p>
+        <p id="slot-modal-desc"></p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:24px;">
+          <a id="slot-modal-book" class="btn btn-primary" href="#" target="_blank" rel="noopener">Réserver sur SuperSaaS</a>
+          <button type="button" class="btn btn-outline" id="slot-modal-trial">Demander un cours d'essai sur ce créneau</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Mentions légales / Confidentialité -->
+  <div class="modal" id="legal-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      <div class="modal-body">
+        <span class="eyebrow">Informations</span>
+        <h3 id="legal-modal-title">Mentions légales</h3>
+        <div id="legal-modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Connexion Administrateur -->
+  <div class="modal" id="login-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-dialog--narrow" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      <div class="modal-body">
+        <div class="login-brand">
+          <img src="assets/images/logo-studiopeps-transparent.png" alt="Logo Studio PEPS">
+          <h3 style="margin-bottom:4px;">Espace administrateur</h3>
+          <p style="font-size:0.86rem;">Connectez-vous pour modifier les textes, photos, cours, planning et tarifs.</p>
+        </div>
+        <form id="login-form">
+          <div class="field" style="margin-bottom:14px;">
+            <label for="login-user">Identifiant</label>
+            <input id="login-user" type="text" autocomplete="username" required placeholder="Votre identifiant">
+          </div>
+          <div class="field">
+            <label for="login-pass">Mot de passe</label>
+            <div class="password-wrap">
+              <input id="login-pass" type="password" autocomplete="current-password" required placeholder="Votre mot de passe">
+              <button type="button" class="password-toggle" id="login-pass-toggle" aria-label="Afficher le mot de passe">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <label class="remember-row">
+            <input type="checkbox" id="login-remember" checked>
+            Rester connectée sur cet appareil
+          </label>
+          <button type="submit" class="btn btn-navy" style="width:100%;">Se connecter</button>
+          <div class="form-status" id="login-error" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre flottante d'administration (visible uniquement si connectée) -->
+  <div class="admin-float-bar" id="admin-float-bar">
+    <span class="admin-float-status"><span class="admin-float-dot"></span> Mode admin</span>
+    <button type="button" class="admin-float-btn" id="toggle-inline-edit-btn">
+      ✏️ Éditer en direct
+    </button>
+    <a class="admin-float-btn admin-float-btn--primary" href="admin.html">
+      Tableau de bord
+    </a>
+    <button type="button" class="admin-float-btn" id="float-logout-btn" title="Se déconnecter">
+      Quitter
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/default-content.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
