@@ -44,8 +44,8 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     primaryCtaUrl: "https://www.supersaas.fr/schedule/StudioPEPS/Cours",
     secondaryCtaLabel: "Découvrir le studio",
     secondaryCtaTarget: "#studio",
-    backgroundImage: "assets/images/hero-studio.jpg",
-    backgroundAlt: "Intérieur lumineux du Studio PEPS à Pau avec parquet en chêne, porte vitrée bleu-canard donnant sur la cour et tapis prune et lavande",
+    backgroundImage: "assets/images/hero-studio-real.jpg",
+    backgroundAlt: "Intérieur réel du Studio PEPS à Pau avec mur violet, fitballs, matériel Pilates et parquet en chêne",
     overlayOpacity: 0.48,
     highlights: [
       { value: "22", label: "cours par semaine" },
