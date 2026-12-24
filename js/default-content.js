@@ -95,10 +95,10 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       "Les cours sont mixtes et accessibles à tous, quel que soit votre niveau. Grâce aux cours de posture et de fitball, vous renforcez l’ensemble de vos muscles, améliorez votre équilibre et affinez votre silhouette en travaillant vos abdominaux autrement.",
       "Les cours de stretch yoga vous relaxent et vous aident à mieux contrôler votre corps et votre esprit."
     ],
-    interiorImage: "assets/images/studio-interior.jpg",
-    interiorAlt: "Salle de pratique du Studio PEPS avec étagères de tapis, cabine vestiaire en lin et fitballs lavande",
-    courtyardImage: "assets/images/studio-courtyard.jpg",
-    courtyardAlt: "Cour pavée calme et porte vitrée bleu-canard du Studio PEPS avec vélos stationnés",
+    interiorImage: "assets/images/studio-interior-real.jpg",
+    interiorAlt: "Grande salle réelle du Studio PEPS avec parquet en chêne, mur prune et fitballs",
+    courtyardImage: "assets/images/studio-entrance-real.jpg",
+    courtyardAlt: "Vitrine lumineuse et entrée réelle du Studio PEPS avec logo dépoli, fitballs et bolsters",
     perks: [
       { icon: "pin", title: "Entre les Halles & le Foirail", text: "34, rue Carnot — Pau centre" },
       { icon: "bike", title: "Cour & local vélos", text: "Accès calme par une petite cour" },
@@ -177,8 +177,8 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       duration: "50 min",
       level: "Tous niveaux",
       color: "#a58cc2",
-      image: "assets/images/course-fitball.jpg",
-      imageAlt: "Cours convivial de Fitball sur gros ballons lavande",
+      image: "assets/images/course-fitball-real.jpg",
+      imageAlt: "Véritable cours de Fitball au Studio PEPS à Pau",
       summary: "Renforcement musculaire complet et ludique sur gros ballon pour solliciter les muscles profonds.",
       details: [
         "Cours ludique de renforcement musculaire complet sur un gros ballon.",
