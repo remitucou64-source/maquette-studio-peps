@@ -662,6 +662,8 @@
             <div class="field"><label>Ville / Code postal</label><input type="text" data-bind="contact.addressLine2" value="${esc(draft.contact.addressLine2)}"></div>
             <div class="field field--full"><label>Précisions d'accès</label><textarea data-bind="contact.accessNote">${esc(draft.contact.accessNote)}</textarea></div>
             <div class="field"><label>Page Facebook</label><input type="url" data-bind="contact.facebookUrl" value="${esc(draft.contact.facebookUrl)}"></div>
+            <div class="field"><label>Lien Instagram</label><input type="url" data-bind="contact.instagramUrl" value="${esc(draft.contact.instagramUrl || "")}" placeholder="https://www.instagram.com/..."></div>
+            <div class="field"><label>Libellé Instagram (ex. @studiopeps)</label><input type="text" data-bind="contact.instagramLabel" value="${esc(draft.contact.instagramLabel || "")}" placeholder="@studiopeps"></div>
             <div class="field"><label>Année copyright pied de page</label><input type="text" data-bind="meta.copyrightYear" value="${esc(draft.meta.copyrightYear)}"></div>
           </div>
         </div>

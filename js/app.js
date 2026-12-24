@@ -35,6 +35,7 @@
     clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
     phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L9.1 11a16 16 0 0 0 3.9 3.9l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>`,
     mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`,
+    instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
     star: `<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>`,
     arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>`
   };
@@ -79,6 +80,11 @@
       <span class="topbar-link">${ICONS.pin}<span>${esc(content.contact.addressLine1)} · ${esc(content.contact.addressLine2)}</span></span>
     `;
     $("topbar-fb").href = content.contact.facebookUrl;
+    const topIg = $("topbar-ig");
+    if (topIg) {
+      topIg.href = content.contact.instagramUrl || "https://www.instagram.com/";
+      topIg.style.display = content.contact.instagramUrl === "" ? "none" : "";
+    }
     $("topbar-mail").href = `mailto:${content.contact.emailPrimary}`;
 
     // Branding / Nav
@@ -236,6 +242,13 @@
           ${content.contact.emailTrial ? `<div class="contact-row-sub">Cours d’essai : <a href="mailto:${esc(content.contact.emailTrial)}">${esc(content.contact.emailTrial)}</a></div>` : ""}
         </div>
       </div>
+      <div class="contact-row">
+        <div class="contact-row-icon">${ICONS.instagram}</div>
+        <div>
+          <div class="contact-row-label">Instagram</div>
+          <div class="contact-row-value"><a href="${esc(content.contact.instagramUrl || "https://www.instagram.com/")}" target="_blank" rel="noopener">${esc(content.contact.instagramLabel || "Studio PEPS sur Instagram")}</a></div>
+        </div>
+      </div>
     `;
     const mapQuery = encodeURIComponent(content.contact.googleMapsEmbedQuery || "34 rue Carnot, 64000 Pau, France");
     const mapEl = $("contact-map");
@@ -260,6 +273,8 @@
     `;
     $("footer-book-link").href = content.booking.url;
     $("footer-fb-link").href = content.contact.facebookUrl;
+    const footerIg = $("footer-ig-link");
+    if (footerIg) footerIg.href = content.contact.instagramUrl || "https://www.instagram.com/";
     $("footer-reviews-link").href = content.testimonialsSection.googleReviewsUrl;
     $("footer-copy").textContent = `© ${content.meta.copyrightYear} ${content.meta.siteName} — ${content.contact.addressLine1}, ${content.contact.addressLine2}`;
 
