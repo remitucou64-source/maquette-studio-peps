@@ -394,8 +394,8 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     addressLine2: "64000 Pau",
     accessNote: "Centre-ville, entre les Halles et le Foirail. Accès par une charmante petite cour avec stationnement vélos.",
     facebookUrl: "https://www.facebook.com/studiopeps.fr/",
-    instagramUrl: "https://www.instagram.com/",
-    instagramLabel: "Studio PEPS sur Instagram",
+    instagramUrl: "https://www.instagram.com/studiopeps/",
+    instagramLabel: "@studiopeps",
     googleMapsEmbedQuery: "34 rue Carnot, 64000 Pau, France",
     googleMapsLink: "https://www.google.com/maps/search/?api=1&query=34+rue+Carnot+64000+Pau"
   }

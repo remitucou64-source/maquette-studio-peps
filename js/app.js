@@ -82,7 +82,7 @@
     $("topbar-fb").href = content.contact.facebookUrl;
     const topIg = $("topbar-ig");
     if (topIg) {
-      topIg.href = content.contact.instagramUrl || "https://www.instagram.com/";
+      topIg.href = content.contact.instagramUrl || "https://www.instagram.com/studiopeps/";
       topIg.style.display = content.contact.instagramUrl === "" ? "none" : "";
     }
     $("topbar-mail").href = `mailto:${content.contact.emailPrimary}`;
@@ -246,7 +246,7 @@
         <div class="contact-row-icon">${ICONS.instagram}</div>
         <div>
           <div class="contact-row-label">Instagram</div>
-          <div class="contact-row-value"><a href="${esc(content.contact.instagramUrl || "https://www.instagram.com/")}" target="_blank" rel="noopener">${esc(content.contact.instagramLabel || "Studio PEPS sur Instagram")}</a></div>
+          <div class="contact-row-value"><a href="${esc(content.contact.instagramUrl || "https://www.instagram.com/studiopeps/")}" target="_blank" rel="noopener">${esc(content.contact.instagramLabel || "@studiopeps")}</a></div>
         </div>
       </div>
     `;
@@ -274,7 +274,7 @@
     $("footer-book-link").href = content.booking.url;
     $("footer-fb-link").href = content.contact.facebookUrl;
     const footerIg = $("footer-ig-link");
-    if (footerIg) footerIg.href = content.contact.instagramUrl || "https://www.instagram.com/";
+    if (footerIg) footerIg.href = content.contact.instagramUrl || "https://www.instagram.com/studiopeps/";
     $("footer-reviews-link").href = content.testimonialsSection.googleReviewsUrl;
     $("footer-copy").textContent = `© ${content.meta.copyrightYear} ${content.meta.siteName} — ${content.contact.addressLine1}, ${content.contact.addressLine2}`;
 
