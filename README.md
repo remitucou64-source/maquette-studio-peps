@@ -7,12 +7,13 @@ Refonte moderne, esthétique et facile à entretenir du site [studiopeps.fr](htt
 - **Site public** : ouvrez [`index.html`](index.html) dans votre navigateur (ou servez le dossier en local).
 - **Espace administrateur** : ouvrez [`admin.html`](admin.html), cliquez sur le petit cadenas dans la barre de navigation / pied de page, ou utilisez le raccourci `Ctrl + Shift + A`.
 
-## Identifiants administrateur (maquette)
+## Identifiants administrateur & sécurité
 
-- **Identifiant** : configuré selon votre demande (`sandradu64`)
-- **Mot de passe** : configuré selon votre demande (conservé sous forme d'empreinte SHA-256 salée dans `js/store.js`)
-
-> **Important avant la mise en ligne publique** : cet espace administrateur fonctionne 100 % côté client (`localStorage`) afin de tester la maquette immédiatement sans serveur. Pour une mise en production réelle, il faudra connecter l'authentification et la sauvegarde à un backend sécurisé (ex. Cloudflare Pages Functions + KV/D1, Supabase ou API PHP) et changer les identifiants côté serveur.
+- **Identifiant** : `sandradu64`
+- **Mot de passe** : stocké **uniquement côté serveur** dans Cloudflare KV (`studio-peps-cms`, clé `auth:admin`) sous forme d'empreinte **PBKDF2-HMAC-SHA256** (100 000 itérations, sel aléatoire). Aucun mot de passe ni hash n'est présent dans le code source.
+- **Sessions** : cookie `HttpOnly` / `Secure` / `SameSite=Lax` (7 jours) vérifié à chaque requête d'écriture sur `/api/content`, `/api/messages` et `/api/auth/password`.
+- **Contenu & médias** : sauvegardés dans Cloudflare KV (`PEPS_CMS`). Les images importées depuis l'espace admin sont automatiquement servies via `/api/media/:key` avec cache HTTP longue durée.
+- **Changement de mot de passe** : possible à tout moment depuis l'onglet **Sauvegarde** de l'espace administrateur.
 
 ## Fonctionnalités de l'espace administrateur
 

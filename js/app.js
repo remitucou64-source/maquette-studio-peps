@@ -589,14 +589,14 @@
       input.type = input.type === "password" ? "text" : "password";
     });
 
-    $("login-form").addEventListener("submit", (ev) => {
+    $("login-form").addEventListener("submit", async (ev) => {
       ev.preventDefault();
-      const res = Store.login($("login-user").value, $("login-pass").value, $("login-remember").checked);
+      const res = await Store.login($("login-user").value, $("login-pass").value);
       if (res.ok) {
         closeAllModals();
         syncAdminUiState();
         showToast("Bienvenue Sandra ! Vous pouvez modifier le site.");
-        setTimeout(() => { window.location.href = "admin.html"; }, 550);
+        setTimeout(() => { window.location.href = "admin.html"; }, 450);
       } else {
         const err = $("login-error");
         err.textContent = res.error;
@@ -613,24 +613,25 @@
         : "Mode édition en direct désactivé.");
     });
 
-    $("float-logout-btn").addEventListener("click", () => {
-      Store.logout();
+    $("float-logout-btn").addEventListener("click", async () => {
+      await Store.logout();
       isInlineEditing = false;
       syncAdminUiState();
       showToast("Déconnexion réussie.");
     });
 
     // Sauvegarde automatique en mode édition directe
-    document.addEventListener("focusout", (ev) => {
+    document.addEventListener("focusout", async (ev) => {
       if (!isInlineEditing) return;
       const el = ev.target.closest("[data-edit-path]");
       if (!el) return;
       const path = el.dataset.editPath;
       const val = el.textContent.trim();
       setByPath(content, path, val);
-      const res = Store.saveContent(content);
+      const res = await Store.saveContent(content);
       if (res.ok) {
-        showToast("Modification enregistrée ✓");
+        content = res.content;
+        showToast("Modification enregistrée en ligne ✓");
       } else {
         showToast(res.error);
       }
@@ -644,10 +645,11 @@
       try {
         const dataUrl = await Store.compressImageFile(file, { maxWidth: 1600, maxHeight: 1100, quality: 0.82 });
         content.hero.backgroundImage = dataUrl;
-        const res = Store.saveContent(content);
+        const res = await Store.saveContent(content);
         if (res.ok) {
-          $("hero-bg-img").src = dataUrl;
-          showToast("Photo d'intérieur mise à jour ✓");
+          content = res.content;
+          $("hero-bg-img").src = content.hero.backgroundImage;
+          showToast("Photo d'intérieur publiée ✓");
         } else {
           showToast(res.error);
         }
@@ -657,8 +659,8 @@
       ev.target.value = "";
     });
 
-    // Formulaire de contact -> Inbox Admin
-    $("contact-form").addEventListener("submit", (ev) => {
+    // Formulaire de contact -> Inbox Admin (Cloudflare KV en ligne)
+    $("contact-form").addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const name = $("cf-name").value.trim();
       const email = $("cf-email").value.trim();
@@ -672,10 +674,15 @@
         status.textContent = "Merci de renseigner votre nom, votre e-mail et votre message.";
         return;
       }
-      Store.addMessage({ name, email, phone, course, message });
+      const res = await Store.addMessage({ name, email, phone, course, message });
+      if (!res.ok) {
+        status.className = "form-status is-error";
+        status.textContent = res.error || "Erreur lors de l'envoi du message.";
+        return;
+      }
       ev.target.reset();
       status.className = "form-status is-success";
-      status.innerHTML = `Merci ${esc(name)} ! Votre demande a bien été transmise (consultable dans l’espace administrateur). <a href="mailto:${esc(content.contact.emailPrimary)}?subject=${encodeURIComponent("Studio PEPS — " + course)}&body=${encodeURIComponent(message)}" style="font-weight:700; color:#1c5f3a; text-decoration:underline;">Envoyer aussi par e-mail</a>`;
+      status.innerHTML = `Merci ${esc(name)} ! Votre demande a bien été transmise à Sandra. <a href="mailto:${esc(content.contact.emailPrimary)}?subject=${encodeURIComponent("Studio PEPS — " + course)}&body=${encodeURIComponent(message)}" style="font-weight:700; color:#1c5f3a; text-decoration:underline;">Envoyer aussi par e-mail</a>`;
     });
 
     // Synchronisation instantanée si admin.html modifie le contenu dans un autre onglet
@@ -735,10 +742,14 @@
     }
   }
 
-  /* ── Init ── */
+  /* ── Init (charge d'abord le contenu serveur Cloudflare KV si disponible) ── */
   renderAll();
   bindEvents();
-  if (window.location.hash === "#admin") {
-    openAdminEntry();
-  }
+  Store.init().then((state) => {
+    content = state.content;
+    renderAll();
+    if (window.location.hash === "#admin") {
+      openAdminEntry();
+    }
+  });
 })();

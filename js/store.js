@@ -1,8 +1,9 @@
 /* ==========================================================================
-   Studio PEPS — Couche de données & authentification locale (sans dépendance)
-   Fonctionne aussi bien en HTTP(S) qu'en ouverture locale file://.
-   NOTE SÉCURITÉ : Pour une mise en ligne publique, reliez l'authentification
-   et la sauvegarde à un serveur sécurisé (API / base de données).
+   Studio PEPS — Couche de données hybride (Cloudflare Pages KV + fallback local)
+   - En ligne (*.pages.dev / domaine officiel) : authentification serveur
+     PBKDF2 + cookie HttpOnly, contenu & photos stockés dans Cloudflare KV,
+     formulaire contact relié à une vraie boîte de réception serveur.
+   - En local hors-ligne : repli transparent sur localStorage.
    ========================================================================== */
 
 (function (global) {
@@ -11,73 +12,9 @@
   const CONTENT_KEY = "studiopeps_site_content_v2";
   const MESSAGES_KEY = "studiopeps_messages_v1";
   const AUTH_SESSION_KEY = "studiopeps_admin_session_v1";
-  const AUTH_OVERRIDE_KEY = "studiopeps_admin_auth_override_v1";
-  const AUTH_SALT = "studiopeps-pau-v1:";
 
-  // Empreintes SHA-256 salées (identifiants initiaux configurés à la demande)
-  const DEFAULT_USER_HASH = "4f8091cbbfd632e3e652a049da766c047b86b746a093aedb58e76f962339a537";
-  const DEFAULT_PASS_HASH = "abd072911a28dae5d350001677a008c8aeaa30426b2f60b3b00ce879c24750da";
-
-  /* ── SHA-256 pur JS (fonctionne partout, y compris en file:// sans HTTPS) ── */
-  function sha256Hex(ascii) {
-    function rightRotate(value, amount) {
-      return (value >>> amount) | (value << (32 - amount));
-    }
-    const maxWord = Math.pow(2, 32);
-    const words = [];
-    const utf8 = unescape(encodeURIComponent(ascii));
-    const bitLength = utf8.length * 8;
-    const hash = [
-      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
-      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
-    ];
-    const k = [
-      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-    ];
-    let s = utf8 + "\x80";
-    while (s.length % 64 !== 56) s += "\x00";
-    for (let i = 0; i < s.length; i++) {
-      words[i >> 2] |= s.charCodeAt(i) << (((3 - i) % 4) * 8);
-    }
-    words[words.length] = (bitLength / maxWord) | 0;
-    words[words.length] = bitLength;
-    for (let j = 0; j < words.length; ) {
-      const w = words.slice(j, (j += 16));
-      const oldHash = hash.slice(0);
-      for (let i = 0; i < 64; i++) {
-        const w15 = w[i - 15], w2 = w[i - 2];
-        const a = hash[0], e = hash[4];
-        const temp1 = (
-          hash[7] +
-          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-          ((e & hash[5]) ^ (~e & hash[6])) +
-          k[i] +
-          (w[i] = i < 16 ? w[i] : (
-            w[i - 16] +
-            (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-            w[i - 7] +
-            (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
-          ) | 0)
-        ) | 0;
-        const temp2 = (
-          (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-          ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]))
-        ) | 0;
-        hash.unshift((temp1 + temp2) | 0);
-        hash[4] = (hash[4] + temp1) | 0;
-        hash.pop();
-      }
-      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-    }
-    return hash.map(v => ((v >>> 0).toString(16)).padStart(8, "0")).join("");
-  }
+  let serverAvailable = null; // null = non testé, true/false ensuite
+  let sessionCache = null;    // { user } ou null
 
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -100,159 +37,250 @@
     return out;
   }
 
-  /* ── Gestion du contenu ── */
   function getDefaultContent() {
     return deepClone(global.STUDIO_PEPS_DEFAULT_CONTENT || {});
   }
 
-  function loadContent() {
+  function loadLocalContent() {
     const defaults = getDefaultContent();
     try {
       const raw = localStorage.getItem(CONTENT_KEY);
       if (!raw) return defaults;
-      const parsed = JSON.parse(raw);
-      return deepMerge(defaults, parsed);
-    } catch (e) {
+      return deepMerge(defaults, JSON.parse(raw));
+    } catch {
       return defaults;
     }
   }
 
-  function saveContent(content) {
+  function saveLocalContent(content) {
     const next = deepClone(content);
     next.meta = next.meta || {};
     next.meta.updatedAt = new Date().toISOString().slice(0, 10);
     try {
       localStorage.setItem(CONTENT_KEY, JSON.stringify(next));
       return { ok: true, content: next };
-    } catch (err) {
+    } catch {
       return {
         ok: false,
-        error: "Espace de stockage local saturé. Essayez d'alléger vos photos ou d'exporter une sauvegarde."
+        error: "Espace de stockage local saturé. Allégez vos photos ou exportez une sauvegarde."
       };
     }
   }
 
-  function resetContent() {
+  /* ── Détection automatique de l'API Cloudflare Pages ── */
+  async function apiFetch(url, options) {
+    const opts = Object.assign({
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" }
+    }, options);
+    return fetch(url, opts);
+  }
+
+  async function init() {
+    if (window.location.protocol === "file:") {
+      serverAvailable = false;
+      return { mode: "local", content: loadLocalContent(), authenticated: false, user: null };
+    }
+    try {
+      const [cRes, aRes] = await Promise.all([
+        fetch("/api/content", { credentials: "same-origin", cache: "no-store" }),
+        fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" })
+      ]);
+      const cType = cRes.headers.get("content-type") || "";
+      const aType = aRes.headers.get("content-type") || "";
+      if (cRes.ok && aRes.ok && cType.includes("json") && aType.includes("json")) {
+        serverAvailable = true;
+        const cData = await cRes.json();
+        const aData = await aRes.json();
+        const defaults = getDefaultContent();
+        const merged = cData && cData.content ? deepMerge(defaults, cData.content) : defaults;
+        sessionCache = aData && aData.authenticated ? { user: aData.user } : null;
+        return {
+          mode: "server",
+          content: merged,
+          authenticated: !!sessionCache,
+          user: sessionCache ? sessionCache.user : null
+        };
+      }
+    } catch {
+      // Hors-ligne ou serveur statique simple
+    }
+    serverAvailable = false;
+    return { mode: "local", content: loadLocalContent(), authenticated: false, user: null };
+  }
+
+  function isServerMode() {
+    return serverAvailable === true;
+  }
+
+  function loadContent() {
+    return loadLocalContent();
+  }
+
+  async function saveContent(content) {
+    const next = deepClone(content);
+    next.meta = next.meta || {};
+    next.meta.updatedAt = new Date().toISOString().slice(0, 10);
+
+    if (serverAvailable === true) {
+      try {
+        const res = await apiFetch("/api/content", {
+          method: "PUT",
+          body: JSON.stringify({ content: next })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          return { ok: false, error: data.error || "Erreur lors de l'enregistrement serveur." };
+        }
+        const saved = data.content ? deepMerge(getDefaultContent(), data.content) : next;
+        try { localStorage.setItem(CONTENT_KEY, JSON.stringify(saved)); } catch {}
+        return { ok: true, content: saved };
+      } catch {
+        return { ok: false, error: "Impossible de joindre le serveur." };
+      }
+    }
+    return saveLocalContent(next);
+  }
+
+  async function resetContent() {
+    if (serverAvailable === true) {
+      try {
+        await apiFetch("/api/content", { method: "DELETE" });
+      } catch {}
+    }
     localStorage.removeItem(CONTENT_KEY);
     return getDefaultContent();
   }
 
-  function hasCustomChanges() {
-    return !!localStorage.getItem(CONTENT_KEY);
+  /* ── Messages contact ── */
+  async function loadMessagesAsync() {
+    if (serverAvailable === true) {
+      try {
+        const res = await fetch("/api/messages", { credentials: "same-origin", cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          return Array.isArray(data.messages) ? data.messages : [];
+        }
+      } catch {}
+      return [];
+    }
+    return loadMessages();
   }
 
-  /* ── Gestion des messages reçus via le formulaire contact ── */
   function loadMessages() {
     try {
       const raw = localStorage.getItem(MESSAGES_KEY);
       return raw ? JSON.parse(raw) : [];
-    } catch (e) {
+    } catch {
       return [];
     }
   }
 
-  function addMessage(msg) {
-    const list = loadMessages();
+  async function addMessage(msg) {
     const item = {
-      id: "msg-" + Date.now(),
-      date: new Date().toISOString(),
-      read: false,
       name: String(msg.name || "").trim(),
       email: String(msg.email || "").trim(),
       phone: String(msg.phone || "").trim(),
       course: String(msg.course || "Renseignement général").trim(),
       message: String(msg.message || "").trim()
     };
-    list.unshift(item);
-    try {
-      localStorage.setItem(MESSAGES_KEY, JSON.stringify(list));
-    } catch (e) {}
-    return item;
-  }
-
-  function saveMessages(list) {
-    try {
-      localStorage.setItem(MESSAGES_KEY, JSON.stringify(list));
-    } catch (e) {}
-  }
-
-  /* ── Authentification administrateur ── */
-  function getAuthHashes() {
-    try {
-      const raw = localStorage.getItem(AUTH_OVERRIDE_KEY);
-      if (raw) {
-        const o = JSON.parse(raw);
-        if (o && o.userHash && o.passHash) return o;
+    if (serverAvailable === true) {
+      try {
+        const res = await apiFetch("/api/messages", {
+          method: "POST",
+          body: JSON.stringify(item)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) return { ok: true, message: data.message };
+        return { ok: false, error: data.error || "Erreur d'envoi." };
+      } catch {
+        return { ok: false, error: "Impossible d'envoyer le message pour le moment." };
       }
-    } catch (e) {}
-    return { userHash: DEFAULT_USER_HASH, passHash: DEFAULT_PASS_HASH };
-  }
-
-  function login(username, password, remember) {
-    const u = String(username || "").trim();
-    const p = String(password || "");
-    const uHash = sha256Hex(AUTH_SALT + u);
-    const pHash = sha256Hex(AUTH_SALT + p);
-    const expected = getAuthHashes();
-    if (uHash === expected.userHash && pHash === expected.passHash) {
-      const token = JSON.stringify({
-        user: u,
-        loggedAt: new Date().toISOString(),
-        remember: !!remember
-      });
-      if (remember) {
-        localStorage.setItem(AUTH_SESSION_KEY, token);
-        sessionStorage.removeItem(AUTH_SESSION_KEY);
-      } else {
-        sessionStorage.setItem(AUTH_SESSION_KEY, token);
-        localStorage.removeItem(AUTH_SESSION_KEY);
-      }
-      return { ok: true, user: u };
     }
-    return { ok: false, error: "Identifiant ou mot de passe incorrect." };
+    const list = loadMessages();
+    const saved = Object.assign({ id: "msg-" + Date.now(), date: new Date().toISOString(), read: false }, item);
+    list.unshift(saved);
+    try { localStorage.setItem(MESSAGES_KEY, JSON.stringify(list)); } catch {}
+    return { ok: true, message: saved };
+  }
+
+  async function saveMessages(list) {
+    if (serverAvailable === true) {
+      try {
+        await apiFetch("/api/messages", {
+          method: "PUT",
+          body: JSON.stringify({ messages: list })
+        });
+      } catch {}
+      return;
+    }
+    try { localStorage.setItem(MESSAGES_KEY, JSON.stringify(list)); } catch {}
+  }
+
+  /* ── Authentification serveur sécurisée ── */
+  async function login(username, password) {
+    if (serverAvailable === true) {
+      try {
+        const res = await apiFetch("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({ username: String(username || "").trim(), password: String(password || "") })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          sessionCache = { user: data.user };
+          return { ok: true, user: data.user };
+        }
+        return { ok: false, error: data.error || "Identifiant ou mot de passe incorrect." };
+      } catch {
+        return { ok: false, error: "Impossible de joindre le serveur d'authentification." };
+      }
+    }
+    return {
+      ok: false,
+      error: "L'authentification sécurisée est active sur la version en ligne (https://maquette-studio-peps.pages.dev/admin)."
+    };
   }
 
   function getSession() {
-    try {
-      const raw = sessionStorage.getItem(AUTH_SESSION_KEY) || localStorage.getItem(AUTH_SESSION_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
+    return sessionCache;
   }
 
   function isAuthenticated() {
-    return !!getSession();
+    return !!sessionCache;
   }
 
-  function logout() {
+  async function logout() {
+    sessionCache = null;
     sessionStorage.removeItem(AUTH_SESSION_KEY);
     localStorage.removeItem(AUTH_SESSION_KEY);
-  }
-
-  function updatePassword(currentPass, newUser, newPass) {
-    const expected = getAuthHashes();
-    if (sha256Hex(AUTH_SALT + String(currentPass || "")) !== expected.passHash) {
-      return { ok: false, error: "Le mot de passe actuel est incorrect." };
+    if (serverAvailable === true) {
+      try {
+        await apiFetch("/api/auth/logout", { method: "POST" });
+      } catch {}
     }
-    const cleanUser = String(newUser || "").trim();
-    const cleanPass = String(newPass || "");
-    if (cleanUser.length < 4 || cleanPass.length < 6) {
-      return { ok: false, error: "Identifiant (4 car. min.) et mot de passe (6 car. min.) requis." };
+  }
+
+  async function updatePassword(currentPassword, newUsername, newPassword) {
+    if (serverAvailable === true) {
+      try {
+        const res = await apiFetch("/api/auth/password", {
+          method: "POST",
+          body: JSON.stringify({ currentPassword, newUsername, newPassword })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          sessionCache = { user: data.user };
+          return { ok: true, user: data.user };
+        }
+        return { ok: false, error: data.error || "Erreur lors de la mise à jour." };
+      } catch {
+        return { ok: false, error: "Impossible de joindre le serveur." };
+      }
     }
-    const next = {
-      userHash: sha256Hex(AUTH_SALT + cleanUser),
-      passHash: sha256Hex(AUTH_SALT + cleanPass)
-    };
-    localStorage.setItem(AUTH_OVERRIDE_KEY, JSON.stringify(next));
-    return { ok: true };
+    return { ok: false, error: "Disponible uniquement sur la version en ligne." };
   }
 
-  function resetAuthToDefault() {
-    localStorage.removeItem(AUTH_OVERRIDE_KEY);
-  }
-
-  /* ── Compression d'images uploadées (préserve la rapidité & localStorage) ── */
+  /* ── Compression d'images uploadées ── */
   function compressImageFile(file, options) {
     const opts = Object.assign({ maxWidth: 1600, maxHeight: 1200, quality: 0.82, preserveAlpha: false }, options);
     return new Promise((resolve, reject) => {
@@ -280,8 +308,7 @@
           ctx.drawImage(img, 0, 0, w, h);
           const isPng = opts.preserveAlpha || file.type === "image/png";
           const mime = isPng ? "image/png" : "image/jpeg";
-          const dataUrl = isPng ? canvas.toDataURL("image/png") : canvas.toDataURL(mime, opts.quality);
-          resolve(dataUrl);
+          resolve(isPng ? canvas.toDataURL("image/png") : canvas.toDataURL(mime, opts.quality));
         };
         img.src = ev.target.result;
       };
@@ -289,10 +316,10 @@
     });
   }
 
-  /* ── Application des couleurs CSS dynamiques ── */
+  /* ── Couleurs CSS dynamiques ── */
   function hexToRgb(hex) {
     const clean = String(hex || "").replace("#", "");
-    if (clean.length !== 6) return { r: 13, g: 60, b: 85 };
+    if (clean.length !== 6) return { r: 78, g: 53, b: 99 };
     return {
       r: parseInt(clean.slice(0, 2), 16),
       g: parseInt(clean.slice(2, 4), 16),
@@ -326,7 +353,6 @@
     if (theme.orangeDark) root.setProperty("--peps-orange-dark", theme.orangeDark);
   }
 
-  /* ── Export fichiers ── */
   function downloadTextFile(filename, content, mime) {
     const blob = new Blob([content], { type: mime || "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -341,16 +367,16 @@
 
   function exportJsonBackup(content) {
     const payload = {
-      app: "Studio PEPS Maquette",
+      app: "Studio PEPS",
       exportedAt: new Date().toISOString(),
-      content: content || loadContent()
+      content: content || loadLocalContent()
     };
     const stamp = new Date().toISOString().slice(0, 10);
     downloadTextFile(`studiopeps-sauvegarde-${stamp}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
   }
 
   function exportDefaultContentJs(content) {
-    const c = content || loadContent();
+    const c = content || loadLocalContent();
     const header = `/* Studio PEPS — Contenu exporté le ${new Date().toLocaleDateString("fr-FR")} */\n\nwindow.STUDIO_PEPS_DEFAULT_CONTENT = `;
     downloadTextFile("default-content.js", header + JSON.stringify(c, null, 2) + ";\n", "application/javascript;charset=utf-8");
   }
@@ -372,11 +398,11 @@
   function storageSizeKB() {
     let bytes = 0;
     try {
-      [CONTENT_KEY, MESSAGES_KEY, AUTH_OVERRIDE_KEY].forEach((k) => {
+      [CONTENT_KEY, MESSAGES_KEY].forEach((k) => {
         const v = localStorage.getItem(k);
         if (v) bytes += v.length * 2;
       });
-    } catch (e) {}
+    } catch {}
     return Math.round(bytes / 1024);
   }
 
@@ -393,12 +419,14 @@
     CONTENT_KEY,
     MESSAGES_KEY,
     AUTH_SESSION_KEY,
+    init,
+    isServerMode,
     getDefaultContent,
     loadContent,
     saveContent,
     resetContent,
-    hasCustomChanges,
     loadMessages,
+    loadMessagesAsync,
     addMessage,
     saveMessages,
     login,
@@ -406,7 +434,6 @@
     getSession,
     isAuthenticated,
     updatePassword,
-    resetAuthToDefault,
     compressImageFile,
     applyThemeVars,
     exportJsonBackup,

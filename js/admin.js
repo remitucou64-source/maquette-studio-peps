@@ -62,19 +62,24 @@
     $("adm-dirty-pill").classList.remove("is-visible");
   }
 
-  function persist() {
-    const res = Store.saveContent(draft);
+  async function persist() {
+    const btn = $("adm-save-btn");
+    if (btn) btn.disabled = true;
+    const res = await Store.saveContent(draft);
+    if (btn) btn.disabled = false;
     if (res.ok) {
       draft = res.content;
       clearDirty();
-      toast("Modifications enregistrées et visibles immédiatement sur le site ✓");
+      toast(Store.isServerMode()
+        ? "Modifications publiées en ligne pour tous les visiteurs ✓"
+        : "Modifications enregistrées localement ✓");
     } else {
       toast(res.error);
     }
   }
 
-  function updateMsgBadge() {
-    messages = Store.loadMessages();
+  async function updateMsgBadge() {
+    messages = await Store.loadMessagesAsync();
     const unread = messages.filter(m => !m.read).length;
     const b = $("nav-msg-badge");
     if (unread > 0) {
@@ -111,8 +116,8 @@
   }
 
   /* ── Rendu de chaque onglet ── */
-  function renderTab() {
-    updateMsgBadge();
+  async function renderTab() {
+    await updateMsgBadge();
     $("sb-logo").src = draft.branding.logo || "assets/images/logo-studiopeps-transparent.png";
     const body = $("adm-body");
 
@@ -169,8 +174,10 @@
           </div>
         </div>
 
-        <div class="notice notice--warn">
-          <strong>Information importante (mode maquette) :</strong> cette version fonctionne 100 % en local dans votre navigateur pour tester librement le design et l'administration. Avant la mise en ligne publique, pensez à relier l'authentification et la sauvegarde à un serveur sécurisé (et à modifier le mot de passe). Utilisez l'onglet <strong>Sauvegarde</strong> pour exporter vos réglages.
+        <div class="notice ${Store.isServerMode() ? "notice--ok" : "notice--warn"}">
+          ${Store.isServerMode()
+            ? `<strong>Mode production actif (Cloudflare KV) :</strong> authentification sécurisée serveur (PBKDF2 + cookie HttpOnly), photos stockées sur Cloudflare et modifications publiées instantanément pour tous les visiteurs.`
+            : `<strong>Mode local hors-ligne :</strong> ouvrez <strong>https://maquette-studio-peps.pages.dev/admin</strong> pour accéder au serveur sécurisé et publier vos modifications en direct.`}
         </div>
       `;
       body.querySelectorAll("[data-go-tab]").forEach(el => {
@@ -721,7 +728,7 @@
     }
 
     if (activeTab === "messages") {
-      messages = Store.loadMessages();
+      messages = await Store.loadMessagesAsync();
       body.innerHTML = `
         <div class="panel">
           <div class="panel-head">
@@ -752,23 +759,23 @@
         </div>
       `;
       const markAll = $("mark-all-read-btn");
-      if (markAll) markAll.addEventListener("click", () => {
+      if (markAll) markAll.addEventListener("click", async () => {
         messages.forEach(m => { m.read = true; });
-        Store.saveMessages(messages);
+        await Store.saveMessages(messages);
         renderTab();
       });
       body.querySelectorAll("[data-m-toggle]").forEach(el => {
-        el.addEventListener("click", () => {
+        el.addEventListener("click", async () => {
           const idx = Number(el.dataset.mToggle);
           messages[idx].read = !messages[idx].read;
-          Store.saveMessages(messages);
+          await Store.saveMessages(messages);
           renderTab();
         });
       });
       body.querySelectorAll("[data-m-del]").forEach(el => {
-        el.addEventListener("click", () => {
+        el.addEventListener("click", async () => {
           messages.splice(Number(el.dataset.mDel), 1);
-          Store.saveMessages(messages);
+          await Store.saveMessages(messages);
           renderTab();
         });
       });
@@ -835,13 +842,13 @@
         r.readAsText(file);
         ev.target.value = "";
       });
-      $("update-pw-btn").addEventListener("click", () => {
-        const res = Store.updatePassword($("pw-cur").value, $("pw-new-user").value, $("pw-new-pass").value);
+      $("update-pw-btn").addEventListener("click", async () => {
+        const res = await Store.updatePassword($("pw-cur").value, $("pw-new-user").value, $("pw-new-pass").value);
         const st = $("pw-status");
         st.style.display = "block";
         if (res.ok) {
           st.className = "notice notice--ok";
-          st.textContent = "Identifiants locaux mis à jour avec succès.";
+          st.textContent = "Identifiants administrateur mis à jour côté serveur (PBKDF2).";
           $("pw-cur").value = "";
           $("pw-new-pass").value = "";
         } else {
@@ -849,9 +856,9 @@
           st.textContent = res.error;
         }
       });
-      $("reset-all-btn").addEventListener("click", () => {
-        if (!confirm("Effacer toutes les modifications locales et restaurer la maquette initiale ?")) return;
-        draft = Store.resetContent();
+      $("reset-all-btn").addEventListener("click", async () => {
+        if (!confirm("Effacer toutes les modifications et restaurer le contenu initial ?")) return;
+        draft = await Store.resetContent();
         clearDirty();
         renderTab();
         toast("Contenu initial restauré.");
@@ -870,10 +877,9 @@
   }
 
   /* ── Authentification & démarrage ── */
-  function showApp() {
+  async function showApp() {
     $("auth-screen").style.display = "none";
     $("adm-app").classList.add("is-ready");
-    draft = Store.loadContent();
     setTab(activeTab);
   }
 
@@ -888,10 +894,12 @@
     inp.type = inp.type === "password" ? "text" : "password";
   });
 
-  $("adm-login-form").addEventListener("submit", (ev) => {
+  $("adm-login-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const res = Store.login($("adm-user").value, $("adm-pass").value, $("adm-remember").checked);
+    const res = await Store.login($("adm-user").value, $("adm-pass").value);
     if (res.ok) {
+      const state = await Store.init();
+      draft = state.content;
       showApp();
       toast("Connexion réussie — bienvenue Sandra !");
     } else {
@@ -901,8 +909,8 @@
     }
   });
 
-  $("adm-logout-btn").addEventListener("click", () => {
-    Store.logout();
+  $("adm-logout-btn").addEventListener("click", async () => {
+    await Store.logout();
     showAuth();
   });
 
@@ -920,6 +928,9 @@
     }
   });
 
-  if (Store.isAuthenticated()) showApp();
-  else showAuth();
+  Store.init().then((state) => {
+    draft = state.content;
+    if (state.authenticated) showApp();
+    else showAuth();
+  });
 })();
