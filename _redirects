@@ -1,0 +1,13 @@
+# Redirections 301 des anciennes URL WordPress de studiopeps.fr
+/le-studio          /#studio        301
+/le-studio/         /#studio        301
+/votre-coach        /#coach         301
+/votre-coach/       /#coach         301
+/le-concept         /#cours         301
+/le-concept/        /#cours         301
+/les-horaires       /#planning      301
+/les-horaires/      /#planning      301
+/inscription        /#reservations  301
+/inscription/       /#reservations  301
+/contact            /#contact       301
+/contact/           /#contact       301
