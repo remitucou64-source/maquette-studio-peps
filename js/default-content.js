@@ -33,13 +33,13 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
 
   topBar: {
     enabled: true,
-    notice: "Cours en petits groupes de 3 à 10 personnes — Inscriptions ouvertes toute l'année"
+    notice: "Cours en petits groupes (10 personnes max) — Inscriptions ouvertes toute l'année"
   },
 
   hero: {
     eyebrow: "34, rue Carnot · Pau centre · Cours mixtes De Gasquet & Pilates",
     title: "Cultivez l’harmonie entre votre corps et votre esprit",
-    subtitle: "Un studio dédié au bien-être en petits groupes de 3 à 10 personnes pour mieux comprendre votre corps, bouger avec respect et préserver votre santé.",
+    subtitle: "Un studio dédié au bien-être en petits groupes (10 personnes max) pour mieux comprendre votre corps, bouger avec respect et préserver votre santé.",
     primaryCtaLabel: "Réserver un cours",
     primaryCtaUrl: "https://www.supersaas.fr/schedule/StudioPEPS/Cours",
     secondaryCtaLabel: "Découvrir le studio",
@@ -49,7 +49,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     overlayOpacity: 0.48,
     highlights: [
       { value: "22", label: "cours par semaine" },
-      { value: "3 à 10", label: "élèves par séance" },
+      { value: "10 max", label: "élèves par séance" },
       { value: "+20 ans", label: "d'enseignement" },
       { value: "100 %", label: "matériel fourni" }
     ]
@@ -106,7 +106,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     ],
     conceptHeading: "Le Concept",
     conceptParagraphs: [
-      "Dans une ambiance détendue et chaleureuse, le Studio vous propose une vingtaine de cours par semaine du lundi au vendredi, en petits groupes de 3 à 10 personnes pour un suivi personnalisé.",
+      "Dans une ambiance détendue et chaleureuse, le Studio vous propose une vingtaine de cours par semaine du lundi au vendredi, en petits groupes (10 personnes max) pour un suivi personnalisé.",
       "Les cours sont mixtes et accessibles à tous, quel que soit votre niveau. Grâce aux cours de posture et de fitball, vous renforcez l’ensemble de vos muscles, améliorez votre équilibre et affinez votre silhouette en travaillant vos abdominaux autrement.",
       "Les cours de stretch yoga vous relaxent et vous aident à mieux contrôler votre corps et votre esprit."
     ],
@@ -117,7 +117,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     perks: [
       { icon: "pin", title: "Entre les Halles & le Foirail", text: "34, rue Carnot — Pau centre" },
       { icon: "bike", title: "Cour & local vélos", text: "Accès calme par une petite cour" },
-      { icon: "users", title: "3 à 10 personnes max", text: "Corrections individuelles garanties" },
+      { icon: "users", title: "10 personnes max", text: "Corrections individuelles garanties" },
       { icon: "sparkle", title: "Matériel sur place", text: "Tapis, briques, bolsters & ballons" }
     ]
   },

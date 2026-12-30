@@ -503,7 +503,7 @@
     $("slot-modal-day").textContent = slot.day;
     $("slot-modal-title").textContent = slot.title;
     $("slot-modal-time").textContent = `${formatTimeFr(slot.start)} – ${formatTimeFr(slot.end)}${slot.note ? " · " + slot.note : ""}`;
-    $("slot-modal-desc").textContent = course ? course.summary : "Séance en petit groupe de 3 à 10 personnes au Studio PEPS.";
+    $("slot-modal-desc").textContent = course ? course.summary : "Séance en petit groupe (10 personnes max) au Studio PEPS.";
     $("slot-modal-book").href = content.booking.url;
     $("slot-modal-trial").onclick = () => {
       closeAllModals();
