@@ -1,55 +1,58 @@
 /* ==========================================================================
    Studio PEPS — Feuille de style principale
-   Identité Studio PEPS — Palette rose pâle & violet clair :
-     Prune doux (bandeau / pied de page) : #4e3563
-     Violet profond (titres éditoriaux)  : #4e2f68
-     Violet doux (Posture / méthode)     : #7e5a9b
-     Violet clair (accents / boutons)    : #9b72cf / #8f65bd / #744ba3
-     Mauve clair (Fitball)               : #a58cc2
-     Lilas doux (Stretch Yoga)           : #cbb6df
-     Rose pâle (maternité & touches)     : #e6b3c6 / #f9eef3
+   Charte officielle Studio PEPS :
+     Violet profond (identité)  : #472C5E
+     Lavande (douceur & pep's)  : #AC97BD
+     Rose pâle (tendresse)      : #FAD1D4
+     Gris clair (respiration)   : #EAEAEA
+     Gris moyen (équilibre)     : #ABAAAA
+     Blanc pur (clarté)         : #FFFFFF
+     Titres : Formula (fallback Antonio condensé) / Corps : Amiri
    ========================================================================== */
 
 :root {
-  --peps-navy: #4e3563;
-  --peps-navy-rgb: 78, 53, 99;
-  --peps-navy-deep: #3b264d;
-  --peps-violet: #9b72cf;
-  --peps-violet-rgb: 155, 114, 207;
-  --peps-plum: #7e5a9b;
-  --peps-plum-deep: #4e2f68;
-  --peps-mauve: #a58cc2;
-  --peps-lilac: #cbb6df;
-  --peps-rose: #e6b3c6;
-  --peps-rose-accent: #c986a2;
-  --peps-orange: #8f65bd;
-  --peps-orange-rgb: 143, 101, 189;
-  --peps-orange-dark: #744ba3;
+  --peps-navy: #472C5E;
+  --peps-navy-rgb: 71, 44, 94;
+  --peps-navy-deep: #342046;
+  --peps-violet: #AC97BD;
+  --peps-violet-rgb: 172, 151, 189;
+  --peps-plum: #472C5E;
+  --peps-plum-deep: #472C5E;
+  --peps-mauve: #AC97BD;
+  --peps-lilac: #CBBFD5;
+  --peps-rose: #FAD1D4;
+  --peps-rose-accent: #DF9FA6;
+  --peps-grey-light: #EAEAEA;
+  --peps-grey-mid: #ABAAAA;
+  --peps-orange: #472C5E;
+  --peps-orange-rgb: 71, 44, 94;
+  --peps-orange-dark: #342046;
 
-  --surface-canvas: #fdfbfe;
-  --surface-white: #ffffff;
-  --surface-lavender: #f5effb;
-  --surface-rose: #fbf0f5;
-  --surface-mist: #f6f1fa;
+  --surface-canvas: #FFFFFF;
+  --surface-white: #FFFFFF;
+  --surface-lavender: #F3EEF6;
+  --surface-rose: #FDF3F4;
+  --surface-mist: #EAEAEA;
 
-  --ink-primary: #2a2135;
-  --ink-secondary: #564a63;
-  --ink-muted: #766983;
-  --border-subtle: rgba(126, 90, 155, 0.14);
-  --border-strong: rgba(126, 90, 155, 0.28);
+  --ink-primary: #2B2135;
+  --ink-secondary: #4E4557;
+  --ink-muted: #76727A;
+  --border-subtle: rgba(71, 44, 94, 0.14);
+  --border-strong: rgba(71, 44, 94, 0.30);
 
-  --shadow-xs: 0 2px 10px rgba(78, 47, 104, 0.05);
-  --shadow-sm: 0 10px 28px rgba(78, 47, 104, 0.07);
-  --shadow-md: 0 20px 52px rgba(78, 47, 104, 0.11);
-  --shadow-lg: 0 28px 70px rgba(78, 47, 104, 0.15);
+  --shadow-xs: 0 2px 10px rgba(71, 44, 94, 0.05);
+  --shadow-sm: 0 10px 28px rgba(71, 44, 94, 0.08);
+  --shadow-md: 0 20px 52px rgba(71, 44, 94, 0.12);
+  --shadow-lg: 0 28px 70px rgba(71, 44, 94, 0.16);
 
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 26px;
   --radius-pill: 999px;
 
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Formula Condensed", "Formula", "Antonio", "Arial Narrow", sans-serif;
+  --font-sans: "Amiri", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --container-max: 1200px;
   --topbar-h: 40px;
@@ -101,10 +104,76 @@ button {
 h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.12;
+  font-weight: 500;
+  line-height: 1.04;
   color: var(--peps-plum-deep);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.topbar, .site-header, .btn, .filter-pill, .day-tab, .course-badge, .price-badge, .eyebrow, .hero-pill, .slot-card, .admin-float-bar, .footer-heading {
+  font-family: var(--font-ui);
+}
+
+/* ── Bandeau officiel NOS VALEURS (page 2 de la Charte Studio PEPS) ── */
+.values-strip {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 44px;
+  align-items: center;
+  padding: 40px 44px;
+  margin-bottom: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  border: 1px solid rgba(71, 44, 94, 0.16);
+  box-shadow: var(--shadow-xs);
+}
+
+.values-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  font-weight: 500;
+  line-height: 0.96;
+  color: var(--peps-plum-deep);
+  text-transform: uppercase;
+}
+
+.values-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.value-row {
+  padding: 16px 0;
+  border-bottom: 1.5px solid var(--peps-plum-deep);
+}
+
+.value-row:first-child {
+  padding-top: 0;
+}
+
+.value-row-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--peps-plum-deep);
+  margin-bottom: 4px;
+}
+
+.value-row-desc {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 780px) {
+  .values-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 24px;
+  }
 }
 
 p {
@@ -1685,7 +1754,7 @@ body.is-admin-editing .hero-edit-photo-btn {
   overflow: hidden;
   border-radius: var(--radius-lg);
   padding: 48px 52px;
-  background: linear-gradient(125deg, #5a3c73 0%, #8660ad 55%, #c588a4 100%);
+  background: linear-gradient(125deg, #472C5E 0%, #6E5384 52%, #AC97BD 100%);
   color: #ffffff;
   display: flex;
   align-items: center;

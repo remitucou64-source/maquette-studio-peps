@@ -3,24 +3,24 @@
    ========================================================================== */
 
 :root {
-  --adm-navy: #4e3563;
-  --adm-navy-deep: #3b264d;
-  --adm-plum: #7e5a9b;
-  --adm-plum-deep: #4e2f68;
-  --adm-violet: #9b72cf;
-  --adm-mauve: #a58cc2;
-  --adm-lilac: #cbb6df;
-  --adm-rose: #e6b3c6;
-  --adm-orange: #8f65bd;
-  --adm-orange-dark: #744ba3;
+  --adm-navy: #472C5E;
+  --adm-navy-deep: #342046;
+  --adm-plum: #472C5E;
+  --adm-plum-deep: #472C5E;
+  --adm-violet: #AC97BD;
+  --adm-mauve: #AC97BD;
+  --adm-lilac: #CBBFD5;
+  --adm-rose: #FAD1D4;
+  --adm-orange: #472C5E;
+  --adm-orange-dark: #342046;
 
-  --adm-bg: #f8f3fa;
-  --adm-surface: #ffffff;
-  --adm-border: rgba(126, 90, 155, 0.14);
-  --adm-ink: #2a2135;
-  --adm-muted: #6e5f7c;
+  --adm-bg: #F6F4F7;
+  --adm-surface: #FFFFFF;
+  --adm-border: rgba(71, 44, 94, 0.14);
+  --adm-ink: #2B2135;
+  --adm-muted: #6C6374;
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Formula Condensed", "Antonio", "Arial Narrow", sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --sidebar-w: 268px;
 }

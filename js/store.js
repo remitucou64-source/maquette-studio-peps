@@ -9,7 +9,7 @@
 (function (global) {
   "use strict";
 
-  const CONTENT_KEY = "studiopeps_site_content_v2";
+  const CONTENT_KEY = "studiopeps_site_content_v3";
   const MESSAGES_KEY = "studiopeps_messages_v1";
   const AUTH_SESSION_KEY = "studiopeps_admin_session_v1";
 

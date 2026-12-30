@@ -14,15 +14,15 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
   },
 
   theme: {
-    navy: "#4e3563",
-    violet: "#9b72cf",
-    plum: "#7e5a9b",
-    plumDeep: "#4e2f68",
-    mauve: "#a58cc2",
-    lilac: "#cbb6df",
-    rose: "#e6b3c6",
-    orange: "#8f65bd",
-    orangeDark: "#744ba3"
+    navy: "#472C5E",
+    violet: "#AC97BD",
+    plum: "#472C5E",
+    plumDeep: "#472C5E",
+    mauve: "#AC97BD",
+    lilac: "#CBBFD5",
+    rose: "#FAD1D4",
+    orange: "#472C5E",
+    orangeDark: "#342046"
   },
 
   branding: {
@@ -37,9 +37,9 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
   },
 
   hero: {
-    eyebrow: "34, rue Carnot · Pau centre · Méthodes De Gasquet & Pilates",
-    title: "Un studio dédié au bien-être",
-    subtitle: "Méthodes De Gasquet et Pilates en petits groupes pour renforcer votre dos, libérer votre respiration et retrouver de la mobilité — sans pression abdominale.",
+    eyebrow: "34, rue Carnot · Pau centre · Cours mixtes De Gasquet & Pilates",
+    title: "Cultivez l’harmonie entre votre corps et votre esprit",
+    subtitle: "Un studio dédié au bien-être en petits groupes de 3 à 10 personnes pour mieux comprendre votre corps, bouger avec respect et préserver votre santé.",
     primaryCtaLabel: "Réserver un cours",
     primaryCtaUrl: "https://www.supersaas.fr/schedule/StudioPEPS/Cours",
     secondaryCtaLabel: "Découvrir le studio",
@@ -59,6 +59,21 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     eyebrow: "Notre philosophie",
     title: "Bienvenue au Studio PEPS",
     lead: "La méthode de Gasquet est au cœur de l’ensemble des cours donnés au Studio PEPS. Les exercices sont ainsi exécutés en sécurité et sans pression abdominale. Combinée à la méthode Pilates, elle vous permettra de retrouver de la mobilité. Basées sur la respiration, ces techniques douces sont dédiées à la santé et au bien-être.",
+    valuesTitle: "Nos valeurs",
+    values: [
+      {
+        title: "L’épanouissement",
+        description: "Connaissance et confiance dans son corps"
+      },
+      {
+        title: "La transmission",
+        description: "Donner les clés pour comprendre son corps"
+      },
+      {
+        title: "L’équilibre",
+        description: "Un mouvement respectueux et durable"
+      }
+    ],
     pillarsTitle: "Les 3 maîtres-mots de la méthode APOR",
     pillars: [
       {
@@ -77,7 +92,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
         description: "Un alignement postural précis pour allonger la colonne vertébrale, soulager le dos et retrouver aisance et mobilité."
       }
     ],
-    quote: "« Périnée / expire / auto-grandissement » sont les maîtres-mots d’une approche qui chouchoute votre corps et votre santé."
+    quote: "« Prendre soin de soi pour mieux rayonner. » — Bouger. Respirer. Vivre."
   },
 
   studio: {
@@ -351,7 +366,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
   ],
 
   booking: {
-    title: "Prête à réserver votre prochaine séance ?",
+    title: "Envie de réserver votre prochaine séance ?",
     text: "Les réservations se font en ligne en quelques clics via SuperSaaS. Il est possible de s’inscrire au Studio à n’importe quel moment de l’année.",
     trialText: "Pour un premier cours d’essai, contactez directement Sandra par e-mail ou via le formulaire ci-dessous.",
     ctaLabel: "Réserver sur SuperSaaS",

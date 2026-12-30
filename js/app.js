@@ -122,6 +122,23 @@
     $("welcome-title").textContent = content.welcome.title;
     $("welcome-lead").textContent = content.welcome.lead;
     $("welcome-quote").textContent = content.welcome.quote;
+    const valuesEl = $("values-strip");
+    if (valuesEl && Array.isArray(content.welcome.values) && content.welcome.values.length) {
+      valuesEl.style.display = "";
+      valuesEl.innerHTML = `
+        <h3 class="values-heading">${esc(content.welcome.valuesTitle || "Nos valeurs")}</h3>
+        <div class="values-list">
+          ${content.welcome.values.map(v => `
+            <div class="value-row">
+              <div class="value-row-title">${esc(v.title)}</div>
+              <div class="value-row-desc">${esc(v.description)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (valuesEl) {
+      valuesEl.style.display = "none";
+    }
     $("pillars-grid").innerHTML = (content.welcome.pillars || []).map(p => `
       <article class="pillar-card">
         <div class="pillar-num">${esc(p.number)}</div>
