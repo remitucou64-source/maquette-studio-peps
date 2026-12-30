@@ -475,6 +475,19 @@
     }
   }
 
+  function matchSlotToCourse(slot, course) {
+    if (!slot || !course) return false;
+    if (slot.courseId) return slot.courseId === course.id;
+    const t = String(slot.title || "").toLowerCase();
+    if (course.id === "posture-seniors") return t.includes("senior") || t.includes("douce");
+    if (course.id === "posture") return t.includes("posture") && !t.includes("senior") && !t.includes("douce");
+    if (course.id === "yoga-prenatal") return t.includes("prénatal") || t.includes("prenatal");
+    if (course.id === "yoga-postnatal") return t.includes("postnatal") || t.includes("post-natal");
+    if (course.id === "fitball") return t.includes("fitball");
+    if (course.id === "stretch-yoga") return t.includes("stretch");
+    return slot.category === course.category;
+  }
+
   function openCourseModal(courseId) {
     const course = (content.courses || []).find(c => c.id === courseId);
     if (!course) return;
@@ -483,8 +496,16 @@
     $("course-modal-tag").textContent = `${course.shortTag} · ${course.duration} · ${course.level}`;
     $("course-modal-title").textContent = course.name;
     $("course-modal-text").innerHTML = (course.details || [course.summary]).map(p => `<p>${esc(p)}</p>`).join("");
-    const slots = (content.schedule || []).filter(s => s.courseId === course.id || s.category === course.category).slice(0, 8);
-    $("course-modal-slots").innerHTML = slots.map(s => `<span class="modal-slot-chip">${esc(s.day)} ${formatTimeFr(s.start)}</span>`).join("");
+    const slots = (content.schedule || [])
+      .filter(s => matchSlotToCourse(s, course))
+      .slice()
+      .sort((a, b) => {
+        const dayDiff = DAYS.indexOf(a.day) - DAYS.indexOf(b.day);
+        return dayDiff !== 0 ? dayDiff : String(a.start || "").localeCompare(String(b.start || ""));
+      });
+    $("course-modal-slots").innerHTML = slots.length
+      ? slots.map(s => `<span class="modal-slot-chip">${esc(s.day)} · ${formatTimeFr(s.start)} – ${formatTimeFr(s.end)}</span>`).join("")
+      : `<span class="modal-slot-chip">Consultez le planning complet</span>`;
     $("course-modal-book").href = content.booking.url;
     $("course-modal-trial").onclick = () => {
       closeAllModals();
