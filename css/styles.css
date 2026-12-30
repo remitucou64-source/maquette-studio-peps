@@ -205,8 +205,8 @@ p {
 }
 
 /* ── Navigation par pages (uniquement la page sélectionnée est affichée) ── */
-main > section {
-  display: none;
+main > section:not(.is-page-active) {
+  display: none !important;
 }
 
 main > section.is-page-active {
