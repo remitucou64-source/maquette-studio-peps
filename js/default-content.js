@@ -116,7 +116,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     courtyardAlt: "Grande vue réelle de la salle avec tapis alignés, fitballs violets et vitrine dépolie Studio PEPS",
     perks: [
       { icon: "pin", title: "Entre les Halles & le Foirail", text: "34, rue Carnot — Pau centre" },
-      { icon: "bike", title: "Cour & local vélos", text: "Accès calme par une petite cour" },
+      { icon: "bike", title: "Une cour pour garer vos vélos", text: "Accès calme par une petite cour" },
       { icon: "users", title: "10 personnes max", text: "Corrections individuelles garanties" },
       { icon: "sparkle", title: "Matériel sur place", text: "Tapis, briques, bolsters & ballons" }
     ]
@@ -265,7 +265,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
   schedule: [
     // Lundi
     { id: "lun-1", day: "Lundi", start: "09:15", end: "10:05", title: "Posture", category: "posture", courseId: "posture", note: "" },
-    { id: "lun-2", day: "Lundi", start: "10:30", end: "11:20", title: "Fitball", category: "fitball", courseId: "fitball", note: "" },
+    { id: "lun-2", day: "Lundi", start: "10:15", end: "11:05", title: "Fitball", category: "fitball", courseId: "fitball", note: "" },
     { id: "lun-3", day: "Lundi", start: "12:30", end: "13:20", title: "Fitball", category: "fitball", courseId: "fitball", note: "Pause déjeuner" },
     { id: "lun-4", day: "Lundi", start: "18:30", end: "19:20", title: "Stretch Yoga De Gasquet", category: "stretch", courseId: "stretch-yoga", note: "" },
     { id: "lun-5", day: "Lundi", start: "19:30", end: "20:20", title: "Posture", category: "posture", courseId: "posture", note: "" },
@@ -288,7 +288,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     // Vendredi
     { id: "ven-1", day: "Vendredi", start: "09:00", end: "09:50", title: "Posture", category: "posture", courseId: "posture", note: "" },
     { id: "ven-2", day: "Vendredi", start: "10:00", end: "10:50", title: "Stretch Yoga De Gasquet", category: "stretch", courseId: "stretch-yoga", note: "" },
-    { id: "ven-3", day: "Vendredi", start: "11:00", end: "11:50", title: "Yoga prénatal De Gasquet", category: "maternite", courseId: "yoga-prenatal", note: "Grossesse" },
+    { id: "ven-3", day: "Vendredi", start: "11:00", end: "12:00", title: "Yoga prénatal De Gasquet", category: "maternite", courseId: "yoga-prenatal", note: "Grossesse" },
     { id: "ven-4", day: "Vendredi", start: "17:30", end: "18:20", title: "Posture", category: "posture", courseId: "posture", note: "" }
   ],
 
@@ -360,7 +360,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     { icon: "check", text: "Sans abonnement ni frais d’inscription" },
     { icon: "calendar", text: "Liberté de s’inscrire sur n’importe quel créneau" },
     { icon: "card", text: "Moyens de paiement : chèque ou virement bancaire" },
-    { icon: "split", text: "Possibilité de payer en plusieurs fois sans frais (par chèques)" },
+    { icon: "split", text: "Possibilité de payer en 2 ou 3 fois sans frais (par chèques)" },
     { icon: "gift", text: "Cours d’essai offert en cas d’achat de carte (valeur 17 €)" },
     { icon: "clock", text: "Annulation au plus tard 12 h avant le cours (au-delà, la séance est due)" }
   ],
@@ -368,7 +368,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
   booking: {
     title: "Envie de réserver votre prochaine séance ?",
     text: "Les réservations se font en ligne en quelques clics via SuperSaaS. Il est possible de s’inscrire au Studio à n’importe quel moment de l’année.",
-    trialText: "Pour un premier cours d’essai, contactez directement Sandra par e-mail ou via le formulaire ci-dessous.",
+    trialText: "Réservez votre 1er cours par SMS ou mail, puis en ligne sur SuperSaaS.",
     ctaLabel: "Réserver sur SuperSaaS",
     url: "https://www.supersaas.fr/schedule/StudioPEPS/Cours"
   },
