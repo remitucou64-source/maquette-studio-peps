@@ -204,6 +204,25 @@ p {
   padding: 96px 0;
 }
 
+/* ── Navigation par pages (uniquement la page sélectionnée est affichée) ── */
+main > section {
+  display: none;
+}
+
+main > section.is-page-active {
+  display: block;
+  animation: pageFade 0.28s var(--ease);
+}
+
+main > section.hero.is-page-active {
+  display: flex;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .section-lavender {
   background: linear-gradient(180deg, var(--surface-lavender) 0%, #faf7fd 100%);
 }

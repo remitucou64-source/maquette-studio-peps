@@ -424,6 +424,57 @@
     document.body.style.overflow = "";
   }
 
+  const PAGE_GROUPS = {
+    accueil: ["accueil", "methode", "avis"],
+    studio: ["studio"],
+    cours: ["cours"],
+    coach: ["coach"],
+    planning: ["planning"],
+    tarifs: ["tarifs"],
+    contact: ["contact"]
+  };
+  let activePage = "accueil";
+
+  function resolvePageFromHash(rawHash) {
+    const h = String(rawHash || "").replace(/^#/, "").trim().toLowerCase();
+    if (!h || h === "accueil" || h === "methode" || h === "avis" || h === "admin") return "accueil";
+    if (h === "reservations") return "tarifs";
+    if (PAGE_GROUPS[h]) return h;
+    return "accueil";
+  }
+
+  function showPage(pageKey, options) {
+    const opts = Object.assign({ updateHash: true, scrollToId: null }, options);
+    const key = PAGE_GROUPS[pageKey] ? pageKey : "accueil";
+    activePage = key;
+    const visibleIds = PAGE_GROUPS[key];
+
+    document.querySelectorAll("main > section").forEach(sec => {
+      const show = visibleIds.includes(sec.id);
+      sec.classList.toggle("is-page-active", show);
+      if (show) {
+        sec.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
+      }
+    });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${key}`);
+    });
+
+    if (opts.updateHash) {
+      const targetHash = opts.scrollToId ? `#${opts.scrollToId}` : `#${key}`;
+      if (window.location.hash !== targetHash) {
+        history.pushState(null, "", targetHash);
+      }
+    }
+
+    if (opts.scrollToId && $(opts.scrollToId)) {
+      setTimeout(() => $(opts.scrollToId).scrollIntoView({ behavior: "smooth" }), 40);
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }
+
   function openCourseModal(courseId) {
     const course = (content.courses || []).find(c => c.id === courseId);
     if (!course) return;
@@ -437,10 +488,10 @@
     $("course-modal-book").href = content.booking.url;
     $("course-modal-trial").onclick = () => {
       closeAllModals();
+      showPage("contact");
       $("cf-course").value = course.name;
       $("cf-message").value = `Bonjour Sandra, je souhaiterais réserver un cours d'essai en ${course.name}.`;
-      $("contact").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => $("cf-name").focus(), 450);
+      setTimeout(() => $("cf-name").focus(), 120);
     };
     openModal("course-modal");
   }
@@ -456,10 +507,10 @@
     $("slot-modal-book").href = content.booking.url;
     $("slot-modal-trial").onclick = () => {
       closeAllModals();
+      showPage("contact");
       if (course) $("cf-course").value = course.name;
       $("cf-message").value = `Bonjour Sandra, je souhaiterais essayer le cours « ${slot.title} » du ${slot.day} (${formatTimeFr(slot.start)} – ${formatTimeFr(slot.end)}).`;
-      $("contact").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => $("cf-name").focus(), 450);
+      setTimeout(() => $("cf-name").focus(), 120);
     };
     openModal("slot-modal");
   }
@@ -558,8 +609,21 @@
       openAdminEntry();
     });
 
-    // Délégation clics (cours, planning, filtres, modales)
+    // Délégation clics (navigation multi-pages, cours, planning, filtres, modales)
     document.addEventListener("click", (ev) => {
+      const hashLink = ev.target.closest('a[href^="#"]');
+      if (hashLink) {
+        const href = hashLink.getAttribute("href");
+        if (href && href.length > 1) {
+          ev.preventDefault();
+          const targetId = href.slice(1).toLowerCase();
+          const page = resolvePageFromHash(targetId);
+          const scrollSub = (targetId === "methode" || targetId === "avis" || targetId === "reservations") ? targetId : null;
+          showPage(page, { updateHash: true, scrollToId: scrollSub });
+          closeDrawer();
+          return;
+        }
+      }
       const closeTarget = ev.target.closest("[data-close-modal]");
       if (closeTarget) {
         closeAllModals();
@@ -574,7 +638,7 @@
       if (jumpBtn) {
         activeFilter = jumpBtn.dataset.jumpCategory || "all";
         renderPlanning();
-        $("planning").scrollIntoView({ behavior: "smooth" });
+        showPage("planning");
         return;
       }
       const filterBtn = ev.target.closest("[data-filter]");
@@ -725,7 +789,14 @@
       }
     });
 
-    // Apparition fluide au scroll (avec filet de sécurité si saut d'ancre rapide)
+    // Boutons précédent / suivant du navigateur
+    window.addEventListener("hashchange", () => {
+      const targetId = window.location.hash.replace(/^#/, "").toLowerCase();
+      const scrollSub = (targetId === "methode" || targetId === "avis" || targetId === "reservations") ? targetId : null;
+      showPage(resolvePageFromHash(targetId), { updateHash: false, scrollToId: scrollSub });
+    });
+
+    // Apparition fluide sur la page active
     const reveals = Array.from(document.querySelectorAll(".reveal"));
     function checkReveals() {
       const vh = window.innerHeight || document.documentElement.clientHeight;
@@ -777,9 +848,13 @@
   /* ── Init (charge d'abord le contenu serveur Cloudflare KV si disponible) ── */
   renderAll();
   bindEvents();
+  const initialHash = window.location.hash.replace(/^#/, "").toLowerCase();
+  const initialScroll = (initialHash === "methode" || initialHash === "avis" || initialHash === "reservations") ? initialHash : null;
+  showPage(resolvePageFromHash(initialHash), { updateHash: false, scrollToId: initialScroll });
   Store.init().then((state) => {
     content = state.content;
     renderAll();
+    showPage(activePage, { updateHash: false });
     if (window.location.hash === "#admin") {
       openAdminEntry();
     }
