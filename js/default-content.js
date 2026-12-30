@@ -209,8 +209,8 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       duration: "50 min",
       level: "Tous niveaux",
       color: "#cbb6df",
-      image: "assets/images/course-stretch-real.jpg",
-      imageAlt: "Séance de Stretch Yoga et d'allongement en petit groupe au Studio PEPS",
+      image: "assets/images/course-stretch-mixte-real.jpg",
+      imageAlt: "Séance de Stretch Yoga mixte au Studio PEPS à Pau",
       summary: "Souplesse musculaire, mobilité articulaire et relâchement des tensions corps-esprit.",
       details: [
         "Retrouver une souplesse musculaire, une mobilité articulaire et de l’équilibre. La méthode De Gasquet vise à adapter les postures de yoga classiques afin qu’elles soient plus respectueuses de l’anatomie et puissent s’adapter à tous les corps.",
