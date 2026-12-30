@@ -1320,9 +1320,10 @@ body.is-admin-editing .hero-edit-photo-btn {
   border-radius: 16px;
   background: #ffffff;
   border-left: 3px solid var(--peps-rose);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-style: italic;
-  font-size: 1.38rem;
+  font-size: clamp(0.84rem, 1.32vw, 1.24rem);
+  white-space: nowrap;
   color: var(--peps-plum-deep);
   box-shadow: var(--shadow-xs);
 }
@@ -1778,11 +1779,13 @@ body.is-admin-editing .hero-edit-photo-btn {
 .booking-copy {
   position: relative;
   z-index: 1;
-  max-width: 650px;
+  max-width: 680px;
+  min-width: 0;
 }
 
 .booking-copy h3 {
-  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-size: clamp(1.22rem, 2.5vw, 2.35rem);
+  white-space: nowrap;
   color: #ffffff;
   margin-bottom: 12px;
 }
@@ -2564,6 +2567,13 @@ body.is-admin-editing [data-edit-path]:focus {
 }
 
 @media (max-width: 720px) {
+  .coach-signature {
+    font-size: clamp(0.68rem, 2.8vw, 0.92rem);
+    padding: 14px 16px;
+  }
+  .booking-copy h3 {
+    font-size: clamp(1rem, 4.5vw, 1.45rem);
+  }
   .section {
     padding: 68px 0;
   }
