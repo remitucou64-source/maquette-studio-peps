@@ -86,6 +86,10 @@
       topIg.style.display = content.contact.instagramUrl === "" ? "none" : "";
     }
     $("topbar-mail").href = `mailto:${content.contact.emailPrimary}`;
+    const fabCall = $("fab-call-link");
+    const fabSms = $("fab-sms-link");
+    if (fabCall) fabCall.href = `tel:${content.contact.phoneRaw}`;
+    if (fabSms) fabSms.href = `sms:${content.contact.phoneRaw}`;
 
     // Branding / Nav
     const logoSrc = content.branding.logo || "assets/images/logo-studiopeps-transparent.png";
@@ -629,6 +633,29 @@
       closeDrawer();
       openAdminEntry();
     });
+
+    // Bouton flottant Appel / SMS (smartphone)
+    const fabWrap = $("mobile-contact-fab");
+    const fabToggle = $("mobile-fab-toggle");
+    const fabMenu = $("mobile-fab-menu");
+    if (fabWrap && fabToggle && fabMenu) {
+      const closeFab = () => {
+        fabWrap.classList.remove("is-open");
+        fabToggle.setAttribute("aria-expanded", "false");
+        fabMenu.setAttribute("aria-hidden", "true");
+      };
+      fabToggle.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const open = !fabWrap.classList.contains("is-open");
+        fabWrap.classList.toggle("is-open", open);
+        fabToggle.setAttribute("aria-expanded", String(open));
+        fabMenu.setAttribute("aria-hidden", String(!open));
+      });
+      fabMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeFab));
+      document.addEventListener("click", (ev) => {
+        if (!ev.target.closest("#mobile-contact-fab")) closeFab();
+      });
+    }
 
     // Délégation clics (navigation multi-pages, cours, planning, filtres, modales)
     document.addEventListener("click", (ev) => {

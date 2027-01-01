@@ -2657,8 +2657,118 @@ body.is-admin-editing [data-edit-path]:focus {
   }
 }
 
+/* ── Bouton flottant Appel / SMS (smartphone uniquement) ── */
+.mobile-contact-fab {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-contact-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 980;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  body.is-admin-logged .mobile-contact-fab {
+    bottom: 76px;
+  }
+
+  .mobile-fab-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(250, 209, 212, 0.72);
+    background: var(--peps-plum-deep);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 28px rgba(71, 44, 94, 0.34);
+    transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .mobile-fab-btn:active {
+    transform: scale(0.95);
+  }
+
+  .mobile-fab-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mobile-fab-icon-close {
+    display: none;
+  }
+
+  .mobile-contact-fab.is-open .mobile-fab-icon-phone {
+    display: none;
+  }
+
+  .mobile-contact-fab.is-open .mobile-fab-icon-close {
+    display: block;
+  }
+
+  .mobile-contact-fab.is-open .mobile-fab-btn {
+    background: var(--peps-mauve);
+    border-color: #ffffff;
+  }
+
+  .mobile-fab-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+  }
+
+  .mobile-contact-fab.is-open .mobile-fab-menu {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .mobile-fab-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    color: var(--peps-plum-deep);
+    border: 1px solid rgba(71, 44, 94, 0.16);
+    box-shadow: 0 10px 26px rgba(71, 44, 94, 0.18);
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mobile-fab-action--primary {
+    background: var(--peps-plum-deep);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .mobile-fab-action svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+}
+
 /* ── Impression propre du planning (format A4 paysage) ── */
 @media print {
+  .mobile-contact-fab {
+    display: none !important;
+  }
   @page {
     size: landscape;
     margin: 12mm;
