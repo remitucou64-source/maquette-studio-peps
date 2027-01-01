@@ -305,7 +305,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       sessions: 1,
       price: 17,
       validity: "À l’unité",
-      subtitle: "Séance découverte ou occasionnelle",
+      subtitle: "",
       badge: "",
       featured: false,
       accent: "navy"
@@ -316,8 +316,8 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       sessions: 5,
       price: 80,
       validity: "Yoga pré & postnatal",
-      subtitle: "Formule souple dédiée aux mamans",
-      badge: "Maternité",
+      subtitle: "",
+      badge: "",
       featured: false,
       accent: "rose"
     },
@@ -327,9 +327,9 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       sessions: 10,
       price: 155,
       validity: "Valable 4 mois",
-      subtitle: "Idéale pour une pratique hebdomadaire",
-      badge: "Populaire",
-      featured: true,
+      subtitle: "",
+      badge: "",
+      featured: false,
       accent: "violet"
     },
     {
@@ -338,7 +338,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       sessions: 20,
       price: 280,
       validity: "Valable 8 mois",
-      subtitle: "Le rythme équilibré sur la saison",
+      subtitle: "",
       badge: "",
       featured: false,
       accent: "navy"
@@ -349,8 +349,8 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       sessions: 30,
       price: 390,
       validity: "Valable 12 mois",
-      subtitle: "La liberté totale toute l’année",
-      badge: "Meilleur tarif",
+      subtitle: "",
+      badge: "",
       featured: false,
       accent: "rose"
     }

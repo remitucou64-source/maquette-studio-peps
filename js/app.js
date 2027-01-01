@@ -392,7 +392,7 @@
         <article class="price-card ${p.featured ? "is-featured" : ""}" data-accent="${esc(p.accent || "navy")}">
           ${p.badge ? `<span class="price-badge">${esc(p.badge)}</span>` : ""}
           <h3 class="price-name">${esc(p.name)}</h3>
-          <p class="price-subtitle">${esc(p.subtitle || "")}</p>
+          ${p.subtitle ? `<p class="price-subtitle">${esc(p.subtitle)}</p>` : ""}
           <div class="price-amount">${Store.formatPriceEuro(p.price)}</div>
           <div class="price-unit">${esc(unit)}</div>
           <div class="price-validity">${esc(p.validity)}</div>
