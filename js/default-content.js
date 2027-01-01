@@ -118,7 +118,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       { icon: "pin", title: "Entre les Halles & le Foirail", text: "34, rue Carnot — Pau centre" },
       { icon: "bike", title: "Une cour pour garer vos vélos", text: "Accès calme par une petite cour" },
       { icon: "users", title: "10 personnes max", text: "Corrections individuelles garanties" },
-      { icon: "sparkle", title: "Matériel sur place", text: "Tapis, briques, bolsters & ballons" }
+      { icon: "sparkle", title: "Matériel sur place", text: "Tapis, briques & ballons" }
     ]
   },
 
