@@ -158,8 +158,8 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       duration: "50 min",
       level: "Tous niveaux",
       color: "#7e5a9b",
-      image: "assets/images/course-posture-real.jpg",
-      imageAlt: "Cours de Posture De Gasquet et Pilates en petit groupe au Studio PEPS",
+      image: "assets/images/course-posture-hommes-real.jpg",
+      imageAlt: "Cours de Posture De Gasquet et Pilates au Studio PEPS à Pau",
       summary: "Renforcement musculaire complet alliant synergie abdos-dos De Gasquet et fluidité Pilates.",
       details: [
         "Cours de renforcement musculaire de tout le corps. On y retrouve le travail en synergie abdos-dos de la méthode De Gasquet qui vous permettra de retrouver un dos plus solide et une posture plus juste.",
