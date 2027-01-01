@@ -1,5 +1,7 @@
 import {
   AUTH_KEY,
+  createSession,
+  deleteSession,
   derivePbkdf2Hex,
   hashNewPassword,
   json,
@@ -41,13 +43,23 @@ export async function onRequestPost({ request, env }) {
   }
 
   const next = await hashNewPassword(newPassword);
+  const newSessionVersion = Date.now();
   await env.PEPS_CMS.put(AUTH_KEY, JSON.stringify({
     username: newUsername,
     salt: next.salt,
     hash: next.hash,
     iterations: next.iterations,
+    sessionVersion: newSessionVersion,
     updatedAt: new Date().toISOString()
   }));
 
-  return json({ ok: true, user: newUsername });
+  // Révoque l'ancienne session et émet une nouvelle session propre pour cet appareil
+  await deleteSession(env, request);
+  const freshCookie = await createSession(env, newUsername, request, newSessionVersion);
+
+  return json(
+    { ok: true, user: newUsername },
+    200,
+    { "Set-Cookie": freshCookie }
+  );
 }

@@ -103,10 +103,11 @@ export function buildSessionCookie(token, maxAge = SESSION_TTL_SECONDS, isHttps 
   return parts.join("; ");
 }
 
-export async function createSession(env, username, request) {
+export async function createSession(env, username, request, sessionVersion = 1) {
   const token = randomHex(32);
   const session = {
     user: username,
+    v: Number(sessionVersion) || 1,
     createdAt: new Date().toISOString()
   };
   await env.PEPS_CMS.put(`sess:${token}`, JSON.stringify(session), {
@@ -123,7 +124,18 @@ export async function getSession(env, request) {
   const raw = await env.PEPS_CMS.get(`sess:${token}`);
   if (!raw) return null;
   try {
-    return Object.assign({ token }, JSON.parse(raw));
+    const sess = JSON.parse(raw);
+    // Vérifie que la session n'a pas été révoquée par un changement de mot de passe
+    const rawAuth = await env.PEPS_CMS.get(AUTH_KEY);
+    if (rawAuth) {
+      const creds = JSON.parse(rawAuth);
+      const currentVersion = Number(creds.sessionVersion) || 1;
+      if ((Number(sess.v) || 1) !== currentVersion) {
+        await env.PEPS_CMS.delete(`sess:${token}`);
+        return null;
+      }
+    }
+    return Object.assign({ token }, sess);
   } catch {
     return null;
   }

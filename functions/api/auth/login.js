@@ -6,10 +6,41 @@ import {
   timingSafeEqualHex
 } from "../../_lib/auth.js";
 
+const MAX_FAILED_ATTEMPTS = 2;
+const LOCKOUT_SECONDS = 30 * 60; // 30 minutes de blocage après 2 erreurs
+
+function getClientIp(request) {
+  return (
+    request.headers.get("CF-Connecting-IP") ||
+    (request.headers.get("X-Forwarded-For") || "").split(",")[0].trim() ||
+    "unknown"
+  );
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.PEPS_CMS) {
     return json({ ok: false, error: "Stockage KV PEPS_CMS non configuré." }, 500);
   }
+
+  const ip = getClientIp(request);
+  const rlKey = `rl:login:${ip}`;
+  const now = Date.now();
+
+  // Vérification blocage actif avant tout calcul
+  const rawRl = await env.PEPS_CMS.get(rlKey);
+  let rl = { count: 0, lockedUntil: 0 };
+  if (rawRl) {
+    try { rl = JSON.parse(rawRl); } catch {}
+  }
+
+  if (rl.lockedUntil && rl.lockedUntil > now) {
+    const mins = Math.max(1, Math.ceil((rl.lockedUntil - now) / 60000));
+    return json(
+      { ok: false, error: `Accès bloqué après ${MAX_FAILED_ATTEMPTS} erreurs. Réessayez dans ${mins} min.` },
+      429
+    );
+  }
+
   let body;
   try {
     body = await request.json();
@@ -34,10 +65,37 @@ export async function onRequestPost({ request, env }) {
   const passOk = timingSafeEqualHex(candidateHash, creds.hash);
 
   if (!userOk || !passOk) {
-    return json({ ok: false, error: "Identifiant ou mot de passe incorrect." }, 401);
+    const nextCount = (rl.count || 0) + 1;
+    if (nextCount >= MAX_FAILED_ATTEMPTS) {
+      const lockedUntil = now + LOCKOUT_SECONDS * 1000;
+      await env.PEPS_CMS.put(
+        rlKey,
+        JSON.stringify({ count: nextCount, lockedUntil }),
+        { expirationTtl: LOCKOUT_SECONDS }
+      );
+      return json(
+        { ok: false, error: `Trop d'erreurs (${MAX_FAILED_ATTEMPTS} max). Accès bloqué pendant 30 minutes.` },
+        429
+      );
+    }
+    await env.PEPS_CMS.put(
+      rlKey,
+      JSON.stringify({ count: nextCount, lockedUntil: 0 }),
+      { expirationTtl: LOCKOUT_SECONDS }
+    );
+    const remaining = MAX_FAILED_ATTEMPTS - nextCount;
+    return json(
+      { ok: false, error: `Identifiant ou mot de passe incorrect. (${remaining} essai restant)` },
+      401
+    );
   }
 
-  const cookie = await createSession(env, creds.username, request);
+  // Connexion réussie : remise à zéro du compteur d'erreurs
+  if (rawRl) {
+    await env.PEPS_CMS.delete(rlKey);
+  }
+
+  const cookie = await createSession(env, creds.username, request, Number(creds.sessionVersion) || 1);
   return json(
     { ok: true, user: creds.username },
     200,
