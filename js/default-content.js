@@ -317,7 +317,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
       price: 80,
       validity: "Yoga pré & postnatal",
       subtitle: "",
-      badge: "",
+      badge: "Maternité",
       featured: false,
       accent: "rose"
     },
