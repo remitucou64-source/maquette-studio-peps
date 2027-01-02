@@ -404,7 +404,7 @@ window.STUDIO_PEPS_DEFAULT_CONTENT = {
     phone: "06 13 42 37 92",
     phoneRaw: "+33613423792",
     emailPrimary: "studiopeps64@gmail.com",
-    emailTrial: "contact@studiopeps.fr",
+    emailTrial: "",
     addressLine1: "34, rue Carnot",
     addressLine2: "64000 Pau",
     accessNote: "Centre-ville, entre les Halles et le Foirail. Accès par une charmante petite cour avec stationnement vélos.",
